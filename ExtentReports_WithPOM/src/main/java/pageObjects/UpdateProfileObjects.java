@@ -5,17 +5,14 @@ import org.openqa.selenium.support.FindBy;
 
 public class UpdateProfileObjects {
 
-	@FindBy(xpath = "/html/body/div[1]/div/div[3]/ul/li[4]/a")
+	@FindBy(xpath = "//a[contains(.,'My Profile')]")
 	public static WebElement myprofile;
 	@FindBy(name="phone")
 	public static WebElement phoneNumber;
 	@FindBy(name="city")
 	public static WebElement city;
-	@FindBy(xpath="//*[text()='Update Profile']")
+	@FindBy(xpath="//button[@type='submit'][contains(.,'Update Profile')]")
 	public static WebElement submitButton;
-	
-	
-	
 	
 	
 	/*public static WebElement myprofile(WebDriver driver){

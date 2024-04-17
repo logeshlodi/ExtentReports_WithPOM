@@ -23,6 +23,7 @@ public class TestListener extends BaseTest implements ITestListener {
     public void onStart(ITestContext iTestContext) {
         Log.info("I am in onStart method " + iTestContext.getName());
         iTestContext.setAttribute("WebDriver", this.driver);
+        
     }
  
     @Override

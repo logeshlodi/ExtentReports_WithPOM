@@ -1,17 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2022-03-12T12:14:52 IST" name="Default suite" finished-at="2022-03-12T12:15:11 IST" duration-ms="19990">
+  <suite started-at="2024-04-17T22:59:17 IST" name="Test Suite" finished-at="2024-04-17T22:59:33 IST" duration-ms="15989">
     <groups>
     </groups>
-    <test started-at="2022-03-12T12:14:52 IST" name="Default test" finished-at="2022-03-12T12:15:11 IST" duration-ms="19990">
-      <class name="pageFactoryWithoutAnnotations.LoginWithoutFindBy">
-        <test-method signature="login()[pri:0, instance:pageFactoryWithoutAnnotations.LoginWithoutFindBy@72d1ad2e]" started-at="2022-03-12T12:14:52 IST" name="login" finished-at="2022-03-12T12:15:11 IST" duration-ms="19924" status="PASS">
+    <test started-at="2024-04-17T22:59:17 IST" name="LoginTest" finished-at="2024-04-17T22:59:33 IST" duration-ms="15989">
+      <class name="tests.LoginTest">
+        <test-method is-config="true" signature="classLevelSetup()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:18 IST" name="classLevelSetup" finished-at="2024-04-17T22:59:22 IST" duration-ms="4159" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- login -->
-      </class> <!-- pageFactoryWithoutAnnotations.LoginWithoutFindBy -->
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+        </test-method> <!-- classLevelSetup -->
+        <test-method is-config="true" signature="methodLevelSetup()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:22 IST" name="methodLevelSetup" finished-at="2024-04-17T22:59:22 IST" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- methodLevelSetup -->
+        <test-method signature="invalidLoginTest_EmptyUser(java.lang.reflect.Method)[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:22 IST" name="invalidLoginTest_EmptyUser" description="Invalid Login Scenario with empty username." finished-at="2024-04-17T22:59:25 IST" duration-ms="3384" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.LoginTest.invalidLoginTest_EmptyUser(java.lang.reflect.Method)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLoginTest_EmptyUser -->
+        <test-method is-config="true" signature="methodLevelSetup()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:25 IST" name="methodLevelSetup" finished-at="2024-04-17T22:59:25 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- methodLevelSetup -->
+        <test-method signature="invalidLoginTest_ValidUserInValidPassword(java.lang.reflect.Method)[pri:1, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:25 IST" name="invalidLoginTest_ValidUserInValidPassword" description="Invalid Login Scenario with valid username and invalid password." finished-at="2024-04-17T22:59:27 IST" duration-ms="1695" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.LoginTest.invalidLoginTest_ValidUserInValidPassword(java.lang.reflect.Method)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLoginTest_ValidUserInValidPassword -->
+        <test-method is-config="true" signature="methodLevelSetup()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:27 IST" name="methodLevelSetup" finished-at="2024-04-17T22:59:27 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- methodLevelSetup -->
+        <test-method signature="invalidLoginTest_InvalidUserEmptyPassword(java.lang.reflect.Method)[pri:2, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:27 IST" name="invalidLoginTest_InvalidUserEmptyPassword" description="Invalid Login Scenario with invalid username and empty password." finished-at="2024-04-17T22:59:28 IST" duration-ms="1479" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.LoginTest.invalidLoginTest_InvalidUserEmptyPassword(java.lang.reflect.Method)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLoginTest_InvalidUserEmptyPassword -->
+        <test-method is-config="true" signature="methodLevelSetup()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:28 IST" name="methodLevelSetup" finished-at="2024-04-17T22:59:28 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- methodLevelSetup -->
+        <test-method signature="validLoginTest_ValidUserNameValidPassword(java.lang.reflect.Method)[pri:3, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:28 IST" name="validLoginTest_ValidUserNameValidPassword" description="Valid Login Scenario with wrong username and password." finished-at="2024-04-17T22:59:31 IST" duration-ms="2903" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.LoginTest.validLoginTest_ValidUserNameValidPassword(java.lang.reflect.Method)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validLoginTest_ValidUserNameValidPassword -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:tests.LoginTest@5922ae77]" started-at="2024-04-17T22:59:31 IST" name="teardown" finished-at="2024-04-17T22:59:33 IST" duration-ms="1875" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- teardown -->
+      </class> <!-- tests.LoginTest -->
+    </test> <!-- LoginTest -->
+  </suite> <!-- Test Suite -->
 </testng-results>

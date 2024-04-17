@@ -14,11 +14,10 @@ import pageObjects.UpdateProfileObjects;
 
 public class UpdateProfile {
 
-
 	@Test
-	public void updateProfile() throws InterruptedException{
+	public void updateProfile() throws InterruptedException {
 
-		WebDriver driver= new FirefoxDriver();
+		WebDriver driver = new FirefoxDriver();
 		driver.manage().window().maximize();
 		driver.get("https://www.phptravels.net/login");
 		Thread.sleep(3000);
@@ -40,8 +39,6 @@ public class UpdateProfile {
 		UpdateProfileObjects.submitButton.submit();
 
 		driver.quit();
-
-
 
 	}
 
