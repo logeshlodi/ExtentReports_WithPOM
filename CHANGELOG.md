@@ -1,0 +1,44 @@
+# Changelog
+
+## 2.0.0 (December 2026): modernization
+
+Done in three pull requests: phase 1 foundation, phase 2 learning modules, phase 3 documentation.
+
+### Added
+- Maven wrapper (Maven 3.10.3), Java 21 release with CI on 21 and 25.
+- `config.Config`, `driver.DriverFactory` (ThreadLocal, headless, Grid, Chrome/Firefox/Edge/Safari).
+- `practice.PracticeSite` and practice pages that replace phptravels and the nopCommerce admin demo.
+- ExtentReports feature examples (13), Page Component Model, advanced PageFactory annotations, soft assertions, data-driven and parallel tests.
+- `testng_All.xml`, `testng_Parallel.xml`, `docker-compose.yml` (Selenium Grid 4).
+- GitHub Actions (OS/Java/browser matrix, parallel, Grid, live), Dependabot, issue and PR templates, CODEOWNERS, SECURITY and CONTRIBUTING.
+- README, learning roadmap, interview prep, enterprise notes, execution guide, validation report.
+- MIT licence.
+
+### Changed
+- Selenium 4.19.1 to 4.55.0, TestNG 7.9.0 to 7.13.0 (on the JUnit Platform), ExtentReports 5.0.8 to 5.1.2, Surefire 3.0.0-M5 to 3.7.0, assertions to AssertJ 3.27.7, Log4j kept at 2.26.1 through its BOM.
+- All examples moved from `src/main/java` to `src/test/java`. Package and class names kept.
+- `TestListener` creates report entries itself; `Retry` reads `retry.max`.
+- PageFactory fields are private instance fields; explicit waits replace `Thread.sleep`.
+
+### Fixed
+- `BaseTest`'s constructor opened and closed a Chrome window each time it was created.
+- `ExtentManager` attached a new reporter on every call.
+- `ExtentTestManager` used a non-thread-safe map keyed by the deprecated `Thread.getId()`.
+- Surefire pointed at a `TestNG.xml` that did not exist.
+- `log4j2.properties` sat in `src/test/resource` (missing "s"), so it was never loaded.
+- A page object kept in a field was shared between parallel data-provider rows.
+
+### Removed
+- Committed build output: `test-output/`, `extent-reports/extent-report.html`, `chromedriver.log`.
+- Eclipse `.classpath`, `.project`, `.settings` (the classpath pointed at jars on a D: drive).
+- `extent.properties` (for the ExtentReports TestNG adapter, which this project doesn't use).
+
+### Migration notes
+- The report is now `ExtentReports_WithPOM/target/extent-reports/extent-report.html`.
+- Tests no longer take a `Method` parameter or call `startTest`; extend `tests.BaseTest`.
+- Create PageFactory objects with `new LoginPageObjects(driver)` instead of `PageFactory.initElements(driver, X.class)` plus static fields.
+- Use `loginPage()` in tests instead of the old `loginPage` field.
+- Run suite files with `./mvnw test-compile exec:exec -Dsuite=...`; `./mvnw test` selects by group.
+
+## 1.x (2021 to 2024)
+- Original learning version: PageFactory and fluent page objects, ExtentReports 5 with a TestNG listener and retry, Log4j 2.
