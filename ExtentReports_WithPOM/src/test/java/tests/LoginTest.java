@@ -1,5 +1,6 @@
 package tests;
 
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 /**
@@ -40,5 +41,26 @@ public class LoginTest extends BaseTest {
                 .loginToURL("admin", "")
                 .verifyLoginUserName("Wrong email")
                 .verifyLogError();
+    }
+
+    /**
+     * Data-driven version of the invalid-login checks: one method, many rows. parallel = true
+     * lets TestNG run the rows at the same time, which works because each gets its own browser.
+     */
+    @DataProvider(name = "invalidLogins", parallel = true)
+    public Object[][] invalidLogins() {
+        return new Object[][] {
+                {"", "", "Please enter your email"},
+                {"admin", "", "Wrong email"},
+                {"not-an-email", "admin", "Wrong email"},
+        };
+    }
+
+    @Test(groups = "local", dataProvider = "invalidLogins", description = "Data-driven: invalid email messages")
+    public void invalidLoginTest_DataDriven(String email, String password, String expectedMessage) {
+        loginPage
+                .goToURL()
+                .loginToURL(email, password)
+                .verifyLoginUserName(expectedMessage);
     }
 }

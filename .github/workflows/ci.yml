@@ -70,6 +70,70 @@ jobs:
             ExtentReports_WithPOM/target/surefire-reports/
           if-no-files-found: warn
 
+  parallel:
+    name: Parallel run (methods, 3 threads)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HEADLESS: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Run every local example three at a time
+        run: ./mvnw -B -ntp verify -Pparallel
+      - name: Run the parallel suite file
+        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=testng_Parallel.xml -Dextent.report.path=target/extent-reports/parallel-suite.html
+      - name: Upload Extent report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: extent-report-parallel
+          path: ExtentReports_WithPOM/target/extent-reports/
+          if-no-files-found: warn
+
+  grid:
+    name: Selenium Grid (Docker) / ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Start the Grid
+        run: |
+          docker compose up -d
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:4444/status | grep -q '"ready": *true'; then echo "Grid ready"; break; fi
+            sleep 2
+          done
+          curl -s http://localhost:4444/status
+      - name: Run the local examples on the Grid
+        run: ./mvnw -B -ntp verify -Dgrid.url=http://localhost:4444 -Dbrowser=${{ matrix.browser }} -Dheadless=true
+      - name: Grid logs
+        if: failure()
+        run: docker compose logs --tail=200
+      - name: Stop the Grid
+        if: always()
+        run: docker compose down
+      - name: Upload Extent report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: extent-report-grid-${{ matrix.browser }}
+          path: ExtentReports_WithPOM/target/extent-reports/
+          if-no-files-found: warn
+
   live:
     # The public OrangeHRM demo. It can be slow or down, so this job never blocks a merge.
     name: Live demo site (OrangeHRM)

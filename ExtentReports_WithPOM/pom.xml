@@ -37,6 +37,8 @@
         <groups>local</groups>
         <!-- Suite file for the exec:exec runner, e.g. -Dsuite=testng_Test.xml -->
         <suite>testng_All.xml</suite>
+        <!-- Passed to TestNG by Surefire (JUnit Platform configuration parameters, one per line) -->
+        <testng.parameters>testng.listeners = listeners.AnnotationTransformer</testng.parameters>
     </properties>
 
     <dependencyManagement>
@@ -151,7 +153,7 @@
                             Surefire can no longer read testng.xml, so a listener that can't be
                             declared with @Listeners (an IAnnotationTransformer) is passed here.
                         -->
-                        <configurationParameters>testng.listeners = listeners.AnnotationTransformer</configurationParameters>
+                        <configurationParameters>${testng.parameters}</configurationParameters>
                     </properties>
                 </configuration>
             </plugin>
@@ -182,6 +184,17 @@
             <id>live</id>
             <properties>
                 <groups>live</groups>
+            </properties>
+        </profile>
+        <profile>
+            <!-- ./mvnw test -Pparallel : test methods run three at a time (each has its own browser) -->
+            <id>parallel</id>
+            <properties>
+                <testng.parameters>
+                    testng.listeners = listeners.AnnotationTransformer
+                    testng.parallel = methods
+                    testng.threadCount = 3
+                </testng.parameters>
             </properties>
         </profile>
     </profiles>

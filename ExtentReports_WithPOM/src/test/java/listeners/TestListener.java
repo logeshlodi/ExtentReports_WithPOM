@@ -57,6 +57,10 @@ public class TestListener implements ITestListener {
             return;
         }
         String name = result.getMethod().getMethodName();
+        if (result.getParameters().length > 0) {
+            // Data-driven rows get their values in the name, so each row is told apart in the report.
+            name += " " + Arrays.toString(result.getParameters());
+        }
         Log.info(name + " is starting.");
         String description = result.getMethod().getDescription();
         ExtentTest test = ExtentTestManager.startTest(name, description == null ? "" : description);
