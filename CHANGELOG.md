@@ -1,5 +1,11 @@
 # Changelog
 
+## Laptop files reviewed (December 2026)
+
+- `docs/laptop-files.md` records the `laptop-files` branch commit: the laptop pom compared with the
+  modernized pom, IDE files and run output left out of git, and WebDriverManager documented as a
+  second way to get a driver (roadmap step 15).
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `ExtentReports_WithPOM/` subfolder to the repository root, so a clone opens
