@@ -54,8 +54,10 @@ public class AdvancedPageFactoryTest extends BaseTest {
         SoftAssertions softly = new SoftAssertions();
         softly.assertThat(page.heading()).isEqualTo("My Profile");
         softly.assertThat(page.formInputs()).hasSize(2);
-        // phone matches two of the three locators but is returned once.
-        softly.assertThat(page.phoneOrCity()).hasSize(2);
+        // phone matches two of the three locators (name=phone and input[type='tel']), so @FindAll
+        // returns it twice: 3 elements, 2 distinct.
+        softly.assertThat(page.phoneOrCity()).hasSize(3);
+        softly.assertThat(page.phoneOrCity().stream().distinct()).hasSize(2);
         softly.assertAll();
     }
 }

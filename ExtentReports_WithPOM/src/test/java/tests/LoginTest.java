@@ -11,7 +11,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "local", priority = 3, description = "Valid login, then logout returns to the login page.")
     public void validLoginTest_ValidUserNameValidPassword() {
-        loginPage
+        loginPage()
                 .goToURL()
                 .loginToURL("admin@example.com", "admin")
                 .goToLoginPage_HomePage()
@@ -20,7 +20,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "local", priority = 0, description = "Invalid login with empty username and password.")
     public void invalidLoginTest_EmptyUser() {
-        loginPage
+        loginPage()
                 .goToURL()
                 .loginToURL("", "")
                 .verifyLoginUserName("Please enter your email");
@@ -28,7 +28,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "local", priority = 1, description = "Invalid login with a valid username and a wrong password.")
     public void invalidLoginTest_ValidUserInValidPassword() {
-        loginPage
+        loginPage()
                 .goToURL()
                 .loginToURL("admin@example.com", "a1")
                 .verifyLoginPassword("The credentials provided are incorrect");
@@ -36,7 +36,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "local", priority = 2, description = "Invalid email format and empty password; the page also logs a console error.")
     public void invalidLoginTest_InvalidUserEmptyPassword() {
-        loginPage
+        loginPage()
                 .goToURL()
                 .loginToURL("admin", "")
                 .verifyLoginUserName("Wrong email")
@@ -58,7 +58,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "local", dataProvider = "invalidLogins", description = "Data-driven: invalid email messages")
     public void invalidLoginTest_DataDriven(String email, String password, String expectedMessage) {
-        loginPage
+        loginPage()
                 .goToURL()
                 .loginToURL(email, password)
                 .verifyLoginUserName(expectedMessage);

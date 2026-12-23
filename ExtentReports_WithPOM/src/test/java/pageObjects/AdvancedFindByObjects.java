@@ -16,7 +16,8 @@ import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
  *
  * <ul>
  *   <li>{@code @FindBys} = AND, chained: an input inside the form #profilefrm.</li>
- *   <li>{@code @FindAll} = OR: elements matching any of the locators, without duplicates.</li>
+ *   <li>{@code @FindAll} = OR: elements matching any of the locators. An element that matches two
+ *       locators is returned twice, so de-duplicate if you count them.</li>
  *   <li>{@code @CacheLookup}: find once, then reuse. Only safe for elements that never re-render;
  *       on a page that redraws, the cached element goes stale.</li>
  *   <li>{@code AjaxElementLocatorFactory}: every lookup retries for up to N seconds, a built-in

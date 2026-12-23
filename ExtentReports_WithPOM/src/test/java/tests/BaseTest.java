@@ -20,22 +20,30 @@ import pages.LoginPage;
  *   <li>One browser per test method (not per class) keeps tests independent and lets TestNG run them
  *       in parallel. The driver lives in DriverFactory's ThreadLocal.</li>
  *   <li>alwaysRun = true makes setup and teardown run even when groups filter the tests.</li>
+ *   <li>No per-test state in fields: TestNG uses one instance of the class for all its methods
+ *       and data rows, so fields are shared between threads. See {@link #loginPage()}.</li>
  * </ul>
  */
 @Listeners(TestListener.class)
 public abstract class BaseTest {
 
-    protected LoginPage loginPage;
-
     public WebDriver getDriver() {
         return DriverFactory.getDriver();
+    }
+
+    /**
+     * A login page object for this thread's browser. A method, not a field: with a parallel
+     * data provider, one test-class instance runs several rows at once, so a field set in
+     * {@code @BeforeMethod} would be overwritten by another thread mid-test.
+     */
+    protected LoginPage loginPage() {
+        return new LoginPage(getDriver());
     }
 
     @BeforeMethod(alwaysRun = true)
     public void methodLevelSetup() {
         Log.info("Test is starting: opening the browser.");
-        WebDriver driver = DriverFactory.start();
-        loginPage = new LoginPage(driver);
+        DriverFactory.start();
     }
 
     @AfterMethod(alwaysRun = true)
