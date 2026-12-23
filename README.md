@@ -5,6 +5,7 @@
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
 ![ExtentReports 5.1](https://img.shields.io/badge/ExtentReports-5.1-purple)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A learning project for UI test automation with **Selenium WebDriver**, **TestNG** and **ExtentReports 5**, built around the **Page Object Model**. It started in 2021 as a practice repo and was modernized in December 2026. It still follows the same learning path, from a bare PageFactory page to a small framework with listeners, retries, reports, parallel runs and a Selenium Grid.
 
@@ -198,3 +199,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 ## Credits
 
 The listener, retry and ExtentManager design follows the "Extent Reports with TestNG" tutorial series on [SW Test Academy](https://www.swtestacademy.com/), which this repo was first built from. The practice pages are original, plain pages that keep the field names of the demo sites they replace.
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Logesh.

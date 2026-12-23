@@ -12,6 +12,7 @@ Done in three pull requests: phase 1 foundation, phase 2 learning modules, phase
 - `testng_All.xml`, `testng_Parallel.xml`, `docker-compose.yml` (Selenium Grid 4).
 - GitHub Actions (OS/Java/browser matrix, parallel, Grid, live), Dependabot, issue and PR templates, CODEOWNERS, SECURITY and CONTRIBUTING.
 - README, learning roadmap, interview prep, enterprise notes, execution guide, validation report.
+- MIT licence.
 
 ### Changed
 - Selenium 4.19.1 to 4.55.0, TestNG 7.9.0 to 7.13.0 (on the JUnit Platform), ExtentReports 5.0.8 to 5.1.2, Surefire 3.0.0-M5 to 3.7.0, assertions to AssertJ 3.27.7, Log4j kept at 2.26.1 through its BOM.
