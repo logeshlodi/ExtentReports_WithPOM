@@ -1,6 +1,6 @@
 # Execution guide
 
-Commands run from `ExtentReports_WithPOM/`. On Windows use `mvnw.cmd`, or `.\mvnw.cmd` in PowerShell.
+Commands run from the repository root. On Windows use `mvnw.cmd`, or `.\mvnw.cmd` in PowerShell.
 
 ## 1. Set up
 
@@ -36,7 +36,7 @@ Environment variables work too: `BROWSER=firefox HEADLESS=true ./mvnw test`.
 
 ## 4. IntelliJ IDEA
 
-1. File > Open, pick `ExtentReports_WithPOM/pom.xml`, open as project.
+1. File > Open, pick `pom.xml`, open as project.
 2. Project SDK: 21 or newer.
 3. The TestNG plugin is bundled. Right-click a test class or a `testng_*.xml` file > Run.
 4. To pass settings, edit the run configuration's VM options, e.g. `-Dbrowser=firefox -Dheadless=true`.

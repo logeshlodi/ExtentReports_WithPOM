@@ -1,5 +1,10 @@
 # Changelog
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `ExtentReports_WithPOM/` subfolder to the repository root, so a clone opens
+  straight into the project. CI, Dependabot, ignore rules and docs now use root paths.
+
 ## 2.0.0 (December 2026): modernization
 
 Done in three pull requests: phase 1 foundation, phase 2 learning modules, phase 3 documentation.
@@ -34,7 +39,7 @@ Done in three pull requests: phase 1 foundation, phase 2 learning modules, phase
 - `extent.properties` (for the ExtentReports TestNG adapter, which this project doesn't use).
 
 ### Migration notes
-- The report is now `ExtentReports_WithPOM/target/extent-reports/extent-report.html`.
+- The report is now `target/extent-reports/extent-report.html`.
 - Tests no longer take a `Method` parameter or call `startTest`; extend `tests.BaseTest`.
 - Create PageFactory objects with `new LoginPageObjects(driver)` instead of `PageFactory.initElements(driver, X.class)` plus static fields.
 - Use `loginPage()` in tests instead of the old `loginPage` field.

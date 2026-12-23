@@ -1,6 +1,6 @@
 # Learning roadmap
 
-Work through the steps in order. Each one names the files to read, the command to run and a small exercise. Every command runs from `ExtentReports_WithPOM/`.
+Work through the steps in order. Each one names the files to read, the command to run and a small exercise. Every command runs from the repository root.
 
 ## Stage 1: setup
 

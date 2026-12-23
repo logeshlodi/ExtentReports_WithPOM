@@ -17,9 +17,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    working-directory: ExtentReports_WithPOM
 
 jobs:
   test:
@@ -65,9 +62,9 @@ jobs:
         with:
           name: extent-report-${{ matrix.os }}-java${{ matrix.java }}-${{ matrix.browser }}
           path: |
-            ExtentReports_WithPOM/target/extent-reports/
-            ExtentReports_WithPOM/target/logs/
-            ExtentReports_WithPOM/target/surefire-reports/
+            target/extent-reports/
+            target/logs/
+            target/surefire-reports/
           if-no-files-found: warn
 
   parallel:
@@ -92,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: extent-report-parallel
-          path: ExtentReports_WithPOM/target/extent-reports/
+          path: target/extent-reports/
           if-no-files-found: warn
 
   grid:
@@ -131,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: extent-report-grid-${{ matrix.browser }}
-          path: ExtentReports_WithPOM/target/extent-reports/
+          path: target/extent-reports/
           if-no-files-found: warn
 
   live:
@@ -156,5 +153,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: extent-report-live
-          path: ExtentReports_WithPOM/target/extent-reports/
+          path: target/extent-reports/
           if-no-files-found: warn
