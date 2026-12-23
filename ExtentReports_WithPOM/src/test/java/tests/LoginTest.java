@@ -1,53 +1,44 @@
 package tests;
- 
-import static extentreports.ExtentTestManager.startTest;
- 
-import java.lang.reflect.Method;
+
 import org.testng.annotations.Test;
 
+/**
+ * Login scenarios written with the fluent LoginPage. The Extent entry for each test is made
+ * by listeners.TestListener from the method name and description.
+ */
 public class LoginTest extends BaseTest {
-    @Test(priority = 3, description = "Valid Login Scenario with wrong username and password.")
-    public void validLoginTest_ValidUserNameValidPassword(Method method) {
-        //ExtentReports Description
-        startTest(method.getName(), "Valid Login Scenario with valid username and password.");
- 
+
+    @Test(groups = "local", priority = 3, description = "Valid login, then logout returns to the login page.")
+    public void validLoginTest_ValidUserNameValidPassword() {
         loginPage
-            .goToURL()
-            .loginToURL("admin@yourstore.com", "admin")
-            .goToLoginPage_HomePage()
-            .verifyLogError();
+                .goToURL()
+                .loginToURL("admin@example.com", "admin")
+                .goToLoginPage_HomePage()
+                .verifyOnLoginPage();
     }
- 
-    @Test(priority = 0, description = "Invalid Login Scenario with empty username.")
-    public void invalidLoginTest_EmptyUser(Method method) {
-        //ExtentReports Description
-        startTest(method.getName(), "Invalid Login Scenario with empty username.");
-    
+
+    @Test(groups = "local", priority = 0, description = "Invalid login with empty username and password.")
+    public void invalidLoginTest_EmptyUser() {
         loginPage
-            .goToURL()
-            .loginToURL("", "")
-            .verifyLoginUserName("Please enter your email");
+                .goToURL()
+                .loginToURL("", "")
+                .verifyLoginUserName("Please enter your email");
     }
-    
-    @Test(priority = 1, description = "Invalid Login Scenario with valid username and invalid password.")
-    public void invalidLoginTest_ValidUserInValidPassword(Method method) {
-        //ExtentReports Description
-        startTest(method.getName(), "Invalid Login Scenario with empty username and password.");
-    
+
+    @Test(groups = "local", priority = 1, description = "Invalid login with a valid username and a wrong password.")
+    public void invalidLoginTest_ValidUserInValidPassword() {
         loginPage
-            .goToURL()
-            .loginToURL("admin@yourstore.com", "a1")
-            .verifyLoginPassword("The credentials provided are incorrect");
+                .goToURL()
+                .loginToURL("admin@example.com", "a1")
+                .verifyLoginPassword("The credentials provided are incorrect");
     }
-    
-    @Test(priority = 2, description = "Invalid Login Scenario with invalid username and empty password.")
-    public void invalidLoginTest_InvalidUserEmptyPassword(Method method) {
-        //ExtentReports Description
-        startTest(method.getName(), "Invalid Login Scenario with empty username and password.");
-    
+
+    @Test(groups = "local", priority = 2, description = "Invalid email format and empty password; the page also logs a console error.")
+    public void invalidLoginTest_InvalidUserEmptyPassword() {
         loginPage
-            .goToURL()
-            .loginToURL("admin", "")
-            .verifyLoginUserName("Wrong email");
+                .goToURL()
+                .loginToURL("admin", "")
+                .verifyLoginUserName("Wrong email")
+                .verifyLogError();
     }
 }

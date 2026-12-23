@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Store admin demo - Log in</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Admin area demo</h1>
+<p class="note">Practice copy of a store admin login with server-style validation messages.
+Demo admin: admin@example.com / admin</p>
+<form id="store-login" novalidate>
+  <div class="message-error validation-summary-errors error hidden">Login was unsuccessful. Please correct the errors and try again.
+    <ul><li>The credentials provided are incorrect</li></ul>
+  </div>
+  <label>Email <input type="email" id="Email" name="Email"></label>
+  <span id="Email-error" class="error hidden"></span>
+  <label>Password <input type="password" id="Password" name="Password"></label>
+  <button type="submit">Log in</button>
+</form>
+<script>
+  var form = document.getElementById('store-login');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var summary = form.querySelector('.validation-summary-errors');
+    var emailError = document.getElementById('Email-error');
+    var email = document.getElementById('Email').value;
+    var password = document.getElementById('Password').value;
+    summary.classList.add('hidden');
+    emailError.classList.add('hidden');
+
+    // A short delay, like a server round trip, so tests need an explicit wait.
+    setTimeout(function () {
+      if (email === '') {
+        emailError.textContent = 'Please enter your email';
+        emailError.classList.remove('hidden');
+      } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        emailError.textContent = 'Wrong email';
+        emailError.classList.remove('hidden');
+        // Written to the browser console so logs.JSErrorLogs has something to find.
+        console.error('An invalid email address was specified');
+      } else if (email === 'admin@example.com' && password === 'admin') {
+        location.href = 'dashboard.html';
+      } else {
+        summary.classList.remove('hidden');
+      }
+    }, 300);
+  });
+</script>
+</body>
+</html>

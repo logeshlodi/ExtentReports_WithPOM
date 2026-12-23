@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Travel demo - My Profile</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>My Profile</h1>
+<form id="profilefrm">
+  <label>Phone <input type="tel" name="phone"></label>
+  <label>City <input type="text" name="city"></label>
+  <!-- The button turns on after a moment, so the test needs an explicit wait for "clickable". -->
+  <button type="submit" disabled>Update Profile</button>
+</form>
+<p id="profile-message" class="success hidden"></p>
+<script>
+  if (!sessionStorage.getItem('travelUser')) { location.href = 'login.html'; }
+  var form = document.getElementById('profilefrm');
+  setTimeout(function () { form.querySelector('button').disabled = false; }, 800);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var message = document.getElementById('profile-message');
+    message.textContent = 'Profile updated: ' + form.phone.value + ', ' + form.city.value;
+    message.classList.remove('hidden');
+  });
+</script>
+</body>
+</html>

@@ -1,75 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
- 
-    <groupId>allurereportexample</groupId>
-    <artifactId>allurereportexample</artifactId>
-    <version>1.0-SNAPSHOT</version>
- 
+
+    <!--
+        Learning project: Page Object Model (PageFactory and fluent page objects)
+        with Selenium WebDriver, TestNG and ExtentReports 5.
+        All examples are tests, so all code lives in src/test/java.
+    -->
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>extentreports-withpom</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+    <name>ExtentReports_WithPOM</name>
+    <description>Selenium + TestNG + ExtentReports learning project built on the Page Object Model</description>
+
     <properties>
+        <!-- Java 21 is the oldest LTS we compile for; CI also builds on Java 25 -->
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <selenium-version>4.19.1</selenium-version>
-        <testng-version>7.9.0</testng-version>
-        <log4j-version>2.26.1</log4j-version>
-        <extentreports-version>5.0.8</extentreports-version>
-        <maven-surefire-plugin-version>3.0.0-M5</maven-surefire-plugin-version>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <selenium.version>4.55.0</selenium.version>
+        <testng.version>7.13.0</testng.version>
+        <testng-engine.version>1.1.0</testng-engine.version>
+        <extentreports.version>5.1.2</extentreports.version>
+        <log4j.version>2.26.1</log4j.version>
+        <assertj.version>3.27.7</assertj.version>
+
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+
+        <!-- Test selection: "local" runs against the bundled practice site (no internet needed) -->
+        <groups>local</groups>
+        <!-- Suite file for the exec:exec runner, e.g. -Dsuite=testng_Test.xml -->
+        <suite>testng_All.xml</suite>
     </properties>
- 
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>${log4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>${selenium-version}</version>
+            <version>${selenium.version}</version>
+            <scope>test</scope>
         </dependency>
- 
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>${testng-version}</version>
+            <version>${testng.version}</version>
+            <scope>test</scope>
         </dependency>
- 
         <dependency>
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
-            <version>${extentreports-version}</version>
+            <version>${extentreports.version}</version>
+            <scope>test</scope>
         </dependency>
- 
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
-            <version>${log4j-version}</version>
             <scope>test</scope>
         </dependency>
- 
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>${log4j-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Routes Selenium's and TestNG's SLF4J logging into Log4j 2 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Surefire 3.6+ runs TestNG through the JUnit Platform -->
+        <dependency>
+            <groupId>org.junit.support</groupId>
+            <artifactId>testng-engine</artifactId>
+            <version>${testng-engine.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
- 
+
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven-enforcer-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-environment</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[21,)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>11</source> <!--For JAVA 8 use 1.8-->
-                    <target>11</target> <!--For JAVA 8 use 1.8-->
+                    <compilerArgs>
+                        <arg>-Xlint:all,-processing,-serial</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>${maven-surefire-plugin-version}</version>
+                <version>${maven-surefire-plugin.version}</version>
                 <configuration>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>TestNG.xml</suiteXmlFile>
-                    </suiteXmlFiles>
+                    <!-- Every example class is a test, whatever its name -->
+                    <includes>
+                        <include>**/*.java</include>
+                    </includes>
+                    <groups>${groups}</groups>
+                    <properties>
+                        <!--
+                            Surefire can no longer read testng.xml, so a listener that can't be
+                            declared with @Listeners (an IAnnotationTransformer) is passed here.
+                        -->
+                        <configurationParameters>testng.listeners = listeners.AnnotationTransformer</configurationParameters>
+                    </properties>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Runs a TestNG suite file the classic way: ./mvnw test-compile exec:exec -Dsuite=testng_Test.xml -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec-maven-plugin.version}</version>
+                <configuration>
+                    <executable>java</executable>
+                    <classpathScope>test</classpathScope>
+                    <arguments>
+                        <argument>-classpath</argument>
+                        <classpath/>
+                        <argument>org.testng.TestNG</argument>
+                        <argument>-d</argument>
+                        <argument>${project.build.directory}/testng-output</argument>
+                        <argument>${suite}</argument>
+                    </arguments>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <!-- ./mvnw test -Plive : the examples that need the internet (OrangeHRM demo) -->
+            <id>live</id>
+            <properties>
+                <groups>live</groups>
+            </properties>
+        </profile>
+    </profiles>
 </project>

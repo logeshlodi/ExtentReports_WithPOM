@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>HRM demo - Login</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Login</h1>
+<p class="note">Practice copy of an HR demo login. The fields have only a <code>name</code>, like the live demo,
+so PageFactory can find them from the Java field names alone. Demo user: learner / Practice@123</p>
+<form id="hrm-login">
+  <label>Username <input type="text" name="username"></label>
+  <label>Password <input type="password" name="password"></label>
+  <button type="submit" id="btnLogin">Login</button>
+</form>
+<p id="hrm-error" class="error hidden">Invalid credentials</p>
+<script>
+  document.getElementById('hrm-login').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (this.username.value === 'learner' && this.password.value === 'Practice@123') {
+      location.href = 'dashboard.html';
+    } else {
+      document.getElementById('hrm-error').classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>
