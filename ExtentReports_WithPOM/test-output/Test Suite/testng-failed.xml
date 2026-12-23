@@ -9,9 +9,11 @@
     <classes>
       <class name="tests.LoginTest">
         <methods>
-          <include name="methodLevelSetup"/>
           <include name="classLevelSetup"/>
-          <include name="invalidLoginTest_EmptyUserEmptyPassword" invocation-numbers="0 0"/>
+          <include name="methodLevelSetup"/>
+          <include name="validLoginTest_ValidUserNameValidPassword" invocation-numbers="0"/>
+          <include name="invalidLoginTest_ValidUserInValidPassword" invocation-numbers="0"/>
+          <include name="invalidLoginTest_InvalidUserEmptyPassword" invocation-numbers="0"/>
           <include name="teardown"/>
         </methods>
       </class> <!-- tests.LoginTest -->

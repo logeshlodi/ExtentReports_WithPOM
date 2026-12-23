@@ -8,11 +8,11 @@
           <include name="login"/>
         </methods>
       </class> <!-- pageFactoryWithoutAnnotations.LoginWithoutFindBy -->
-      <class name="testCases.UpdateProfile">
+      <class name="testCases.LoginTestCase">
         <methods>
-          <include name="updateProfile"/>
+          <include name="login"/>
         </methods>
-      </class> <!-- testCases.UpdateProfile -->
+      </class> <!-- testCases.LoginTestCase -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->
