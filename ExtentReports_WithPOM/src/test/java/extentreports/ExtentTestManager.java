@@ -1,27 +1,34 @@
 package extentreports;
 
-import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
- * extentTestMap holds the information of thread ids and ExtentTest instances.
- * ExtentReports instance created by calling getExtentReports() method from ExtentManager.
- * At startTest() method, an instance of ExtentTest created and put into extentTestMap with current thread id.
- * At getTest() method, return ExtentTest instance in extentTestMap by using current thread id.
+ * Keeps the ExtentTest of the test running on the current thread.
+ *
+ * <p>Why a ThreadLocal instead of the old {@code Map<threadId, ExtentTest>}: a plain HashMap is
+ * not thread safe, {@code Thread.getId()} is deprecated, and thread ids are reused by pools.
+ * A ThreadLocal gives each thread its own slot with no locking.
  */
-public class ExtentTestManager {
-	static Map<Integer, ExtentTest> extentTestMap = new HashMap<>();
-	static ExtentReports            extent        = ExtentManager.getExtentReports();
+public final class ExtentTestManager {
 
-	public static synchronized ExtentTest getTest() {
-		return extentTestMap.get((int) Thread.currentThread().getId());
-	}
+    private static final ThreadLocal<ExtentTest> CURRENT = new ThreadLocal<>();
 
-	public static synchronized ExtentTest startTest(String testName, String desc) {
-		ExtentTest test = extent.createTest(testName, desc);
-		extentTestMap.put((int) Thread.currentThread().getId(), test);
-		return test;
-	}
+    private ExtentTestManager() {
+    }
+
+    /** The current thread's report entry, or null outside a test. */
+    public static ExtentTest getTest() {
+        return CURRENT.get();
+    }
+
+    /** Creates a report entry for a test and makes it the current one for this thread. */
+    public static ExtentTest startTest(String testName, String description) {
+        ExtentTest test = ExtentManager.getExtentReports().createTest(testName, description);
+        CURRENT.set(test);
+        return test;
+    }
+
+    public static void endTest() {
+        CURRENT.remove();
+    }
 }

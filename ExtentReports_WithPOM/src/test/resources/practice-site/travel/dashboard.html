@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Travel demo - Dashboard</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1 id="welcome">Hi, traveller</h1>
+<ul id="account-menu">
+  <li><a href="dashboard.html">My Bookings</a></li>
+  <li><a href="profile.html">My Profile</a></li>
+  <li><a href="login.html">Logout</a></li>
+</ul>
+<script>
+  var user = sessionStorage.getItem('travelUser');
+  if (!user) { location.href = 'login.html'; } else { document.getElementById('welcome').textContent = 'Hi, ' + user; }
+</script>
+</body>
+</html>
