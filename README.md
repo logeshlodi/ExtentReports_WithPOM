@@ -52,7 +52,7 @@ The full path, with what to read and try at each step, is in [docs/learning-road
 ## Folder structure
 
 ```
-ExtentReports_WithPOM/            Maven project
+ExtentReports_WithPOM/            repository root, the Maven project
 ├── pom.xml                       versions, plugins, profiles (live, parallel)
 ├── mvnw, mvnw.cmd, .mvn/         Maven wrapper
 ├── testng_Main.xml               PageFactory examples
