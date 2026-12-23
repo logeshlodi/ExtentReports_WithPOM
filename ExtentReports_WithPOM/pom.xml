@@ -134,7 +134,11 @@
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
                     <compilerArgs>
-                        <arg>-Xlint:all,-processing,-serial</arg>
+                        <!--
+                            All warnings on, except this-escape: page objects call
+                            PageFactory.initElements(driver, this) in their constructor on purpose.
+                        -->
+                        <arg>-Xlint:all,-processing,-serial,-this-escape</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>
