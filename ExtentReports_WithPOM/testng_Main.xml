@@ -15,6 +15,7 @@
       <class name="pageFactoryWithoutAnnotations.LoginWithoutFindBy"/>
       <class name="testCases.LoginTestCase"/>
       <class name="testCases.UpdateProfile"/>
+      <class name="testCases.AdvancedPageFactoryTest"/>
     </classes>
   </test>
 </suite>
