@@ -1,0 +1,20 @@
+# Build output, reports and logs (all written under target/)
+/target/
+test-output/
+extent-reports/
+log4j2/
+*.log
+
+# IDE files (Eclipse, IntelliJ, VS Code create these from pom.xml)
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db

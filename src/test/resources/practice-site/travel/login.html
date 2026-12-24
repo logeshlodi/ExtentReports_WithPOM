@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Travel demo - Login</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Login</h1>
+<p class="note">Practice copy of a travel booking demo login. Demo user: learner@example.com / Practice@123</p>
+<form id="loginfrm">
+  <label>Email <input type="email" name="email" autocomplete="off"></label>
+  <label>Password <input type="password" name="password"></label>
+  <button type="submit">Login</button>
+  <button type="button" onclick="location.href='/'">Back</button>
+</form>
+<p id="login-error" class="error hidden">Wrong credentials. Try again.</p>
+<script>
+  document.getElementById('loginfrm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var ok = this.email.value === 'learner@example.com' && this.password.value === 'Practice@123';
+    if (ok) {
+      sessionStorage.setItem('travelUser', this.email.value);
+      // A short delay, like a real server round trip, so tests must wait instead of sleep.
+      setTimeout(function () { location.href = 'dashboard.html'; }, 600);
+    } else {
+      document.getElementById('login-error').classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>

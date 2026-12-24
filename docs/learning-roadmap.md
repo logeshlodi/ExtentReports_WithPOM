@@ -1,0 +1,67 @@
+# Learning roadmap
+
+Work through the steps in order. Each one names the files to read, the command to run and a small exercise. Every command runs from the repository root.
+
+## Stage 1: setup
+
+**1. Install and build.** Install JDK 21+ and one browser. Run `./mvnw -v`, then `./mvnw test -Dheadless=true`. All local tests should pass.
+*Try:* open `target/extent-reports/extent-report.html` and find each test.
+
+**2. Project setup.** Read `pom.xml` top to bottom: versions in `<properties>`, test-scoped dependencies, Surefire's `<groups>` and the `live` and `parallel` profiles.
+*Try:* change `retry.max` in `config.properties` to `0` and run again.
+
+## Stage 2: Selenium and page objects
+
+**3. Locators and PageFactory basics.** Read `pageFactoryWithoutAnnotations/LoginWithoutFindBy`. With no annotation, PageFactory matches a field to an element whose id or name is the field's name.
+*Try:* rename `btnLogin` to `loginButton` and watch the test fail. That is why real page objects use `@FindBy`.
+
+**4. `@FindBy` page objects.** Read `pageObjects/LoginPageObjects` and `testCases/LoginTestCase`. Note the two ways to write a locator (`how`/`using` and the short form).
+*Try:* add a `@FindBy(id = "login-error")` field and an `errorText()` method, then use it in `loginWithWrongPassword`.
+
+**5. Waits.** Read `testCases/UpdateProfile`. The Update Profile button is disabled for 0.8 s, so the test waits for it to be clickable.
+*Try:* remove the wait and run it a few times. Then read why `Thread.sleep` was removed from the old code.
+
+**6. Advanced PageFactory.** Read `pageObjects/AdvancedFindByObjects`: `@FindBys`, `@FindAll`, `@CacheLookup` and `AjaxElementLocatorFactory`.
+
+**7. Page Component Model.** Read `pageComponents/AccountMenu`. A component is found from its own root element, so its locators can't match the rest of the page.
+*Try:* write a `ProfileForm` component for the profile page.
+
+**8. Fluent page objects.** Read `pages/BasePage`, `pages/LoginPage` and `tests/LoginTest`. Every method returns a page, so a test reads as one sentence.
+
+**9. Assertions.** Hard assertions stop at the first failure (`assertThat`). Soft assertions (`SoftAssertions`) collect all failures, as in `AdvancedPageFactoryTest`.
+
+**10. Data-driven tests.** Read `invalidLoginTest_DataDriven` and its `@DataProvider`.
+*Try:* add a row, and see it appear in the report with its values in the name.
+
+## Stage 3: reporting and the framework
+
+**11. ExtentReports, one feature at a time.** Run `./mvnw test -Dtest=ExtentReportsFeaturesTest` and open each file in `target/extent-reports/examples/` next to its test method.
+
+**12. Reporting from a listener.** Read `listeners/TestListener`, `extentreports/ExtentManager` and `extentreports/ExtentTestManager`. Tests never call ExtentReports themselves.
+
+**13. Retry.** Read `listeners/Retry` and `listeners/AnnotationTransformer`.
+*Try:* make a test fail on its first run only (a static counter) and look for the `retried` tag in the report.
+
+**14. Configuration.** Read `config/Config`. Run `./mvnw test -Dbrowser=firefox` and `HEADLESS=true ./mvnw test`.
+
+**15. Drivers.** Read `driver/DriverFactory`: ThreadLocal, options per browser, headless, Grid, and why there is no `System.setProperty("webdriver.chrome.driver", ...)`.
+*Another way:* your laptop pom used WebDriverManager instead of Selenium Manager; [laptop-files.md](laptop-files.md#more-ways-two-ways-to-get-a-driver) compares the two.
+
+**16. Logging.** Read `logs/Log`, `log4j2.properties` and `target/logs/test-automation.log`. Read `logs/JSErrorLogs` for browser console logs.
+
+## Stage 4: scale and delivery
+
+**17. Parallel execution.** Run `./mvnw test -Pparallel` and then `./mvnw test-compile exec:exec -Dsuite=testng_Parallel.xml`. Compare the timings, and read why ThreadLocal makes this safe.
+
+**18. Selenium Grid.** Run `docker compose up -d`, open `http://localhost:4444/ui`, then `./mvnw test -Dgrid.url=http://localhost:4444 -Dbrowser=firefox`.
+
+**19. CI/CD.** Read `.github/workflows/ci.yml`: the matrix (OS, Java, browser), the parallel, Grid and live jobs, and the report artifacts.
+
+**20. Best practices and interviews.** Read [enterprise-perspective.md](enterprise-perspective.md) and work through [interview-prep.md](interview-prep.md).
+
+## Ideas for practice after the roadmap
+
+- Add a practice page with an iframe, a new window and an alert, plus page objects and tests for each.
+- Add a `ProductsPage` with a table and write a component for table rows.
+- Replace `JSErrorLogs` with a WebDriver BiDi log listener that works in Firefox too.
+- Add Allure next to Extent and compare the two reports.

@@ -1,0 +1,33 @@
+package logs;
+
+import org.openqa.selenium.HasCapabilities;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.logging.LogEntries;
+import org.openqa.selenium.logging.LogType;
+
+/**
+ * Reads the browser console through WebDriver's logging API.
+ *
+ * <p>Works with Chrome (and Chrome on a Grid) when the {@code goog:loggingPrefs} capability is
+ * set, which driver.DriverFactory does. Firefox and Safari do not support this legacy API;
+ * Selenium's WebDriver BiDi log listeners are the cross-browser replacement.
+ */
+public final class JSErrorLogs {
+
+    private JSErrorLogs() {
+    }
+
+    public static boolean isSupported(WebDriver driver) {
+        return driver instanceof HasCapabilities withCapabilities
+                && "chrome".equalsIgnoreCase(withCapabilities.getCapabilities().getBrowserName());
+    }
+
+    public static LogEntries getLogs(WebDriver driver) {
+        return driver.manage().logs().get(LogType.BROWSER);
+    }
+
+    public static boolean isLoginErrorLog(WebDriver driver) {
+        return getLogs(driver).getAll().stream()
+                .anyMatch(entry -> entry.getMessage().contains("An invalid email address was specified"));
+    }
+}

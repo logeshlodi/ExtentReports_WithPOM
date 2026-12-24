@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spark reporter settings kept outside the code. Loaded by ExtentReportsFeaturesTest.configFromXmlFile(). -->
+<extentreports>
+  <configuration>
+    <theme>dark</theme>
+    <encoding>UTF-8</encoding>
+    <documentTitle>Configured from XML</documentTitle>
+    <reportName>Spark settings from spark-config.xml</reportName>
+    <timeStampFormat>dd MMM yyyy HH:mm:ss</timeStampFormat>
+    <timelineEnabled>true</timelineEnabled>
+  </configuration>
+</extentreports>
