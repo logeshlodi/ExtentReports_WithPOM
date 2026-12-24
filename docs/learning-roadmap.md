@@ -45,6 +45,7 @@ Work through the steps in order. Each one names the files to read, the command t
 **14. Configuration.** Read `config/Config`. Run `./mvnw test -Dbrowser=firefox` and `HEADLESS=true ./mvnw test`.
 
 **15. Drivers.** Read `driver/DriverFactory`: ThreadLocal, options per browser, headless, Grid, and why there is no `System.setProperty("webdriver.chrome.driver", ...)`.
+*Another way:* your laptop pom used WebDriverManager instead of Selenium Manager; [laptop-files.md](laptop-files.md#more-ways-two-ways-to-get-a-driver) compares the two.
 
 **16. Logging.** Read `logs/Log`, `log4j2.properties` and `target/logs/test-automation.log`. Read `logs/JSErrorLogs` for browser console logs.
 

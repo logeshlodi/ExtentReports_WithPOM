@@ -187,6 +187,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 - [Enterprise perspective](docs/enterprise-perspective.md)
 - [Execution guide (IDE, CI, Docker)](docs/execution-guide.md)
 - [Validation report](docs/validation-report.md)
+- [Laptop files and other ways](docs/laptop-files.md)
 - [Changelog and migration notes](CHANGELOG.md)
 
 ## Future enhancements
