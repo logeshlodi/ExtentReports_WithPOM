@@ -56,7 +56,7 @@ Eclipse's `.classpath`, `.project` and `.settings` files are made by the import 
 
 ## 7. CI (GitHub Actions)
 
-`.github/workflows/ci.yml` runs on every push to master, every pull request, by hand and every Monday:
+`.github/workflows/ci.yml` runs on every push to main, every pull request, by hand and every Monday:
 
 | Job | What it proves |
 |-----|----------------|
