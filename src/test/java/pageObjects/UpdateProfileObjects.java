@@ -3,6 +3,7 @@ package pageObjects;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -95,10 +96,22 @@ public class UpdateProfileObjects {
     }
 
     public void enterDetails(String phone, String cityName) {
-        mobile.clear();
-        mobile.sendKeys(phone);
-        city.clear();
-        city.sendKeys(cityName);
+        replaceText(mobile, phone);
+        replaceText(city, cityName);
+    }
+
+    /**
+     * Replaces a field's text the way a user would: delete what is there, then type.
+     *
+     * <p>Why not {@code clear()}: OrangeHRM is a Vue app, and clear() empties the input without the
+     * key events Vue listens to, so Vue keeps the old value and the typed text was added to it
+     * ("Mobile: Should not exceed 25 characters"). Backspaces are real key presses, on every OS.
+     */
+    private static void replaceText(WebElement field, String text) {
+        String old = field.getDomProperty("value");
+        field.sendKeys(Keys.END);
+        field.sendKeys(Keys.BACK_SPACE.toString().repeat(old == null ? 0 : old.length()));
+        field.sendKeys(text);
     }
 
     /** WebElement.submit() submits the form the element belongs to, like pressing Enter. */
