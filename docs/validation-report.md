@@ -14,7 +14,7 @@ Modernization of ExtentReports_WithPOM, December 2026. Every number here comes f
 | Maintainability | 35 | 85 | Versions in one place, wrapper, offline practice site |
 | Documentation | 0 | 90 | No README before; now README plus five guides |
 
-What still holds the score back: the practice pages are simpler than real apps, only one live site is checked, and there is no visual or accessibility testing.
+What still holds the score back: the practice pages are simpler than real apps, and there is no visual or accessibility testing.
 
 ## What was run
 
@@ -31,6 +31,25 @@ What still holds the score back: the practice pages are simpler than real apps, 
 | Live OrangeHRM demo (`-Plive`) | Pass on Dec 23, 2026 |
 | ExtentReports feature examples (no browser) | 13 of 13 pass, also run in this sandbox |
 | Retry and listener behaviour | Checked with a throwaway flaky test: the failed attempt is tagged `retried`, the final status is right |
+
+## Live sites check (December 27, 2026)
+
+Before this check only `loginLiveOrangeHrm` ran on a live site; every other browser example ran only
+against local copies of phptravels and the nopCommerce admin demo, which block automated browsers.
+Now every browser example runs on a live practice site by default (see the README's "The practice
+sites" table), and on a local copy of that page with `-Dsite=local`.
+
+| Check | Result |
+|-------|--------|
+| Live job, `./mvnw verify -Plive` (run 52097594606) | 14 test runs (11 methods, the data-driven one with 3 rows): 14 passed, 0 failed, 0 skipped |
+| Live job, `testng_All.xml` through `exec:exec` | 27 passed (13 feature examples + 14 browser runs), 0 failed, 0 skipped |
+| Local copies (`SITE=local`): matrix, parallel, Grid | Pass |
+
+Two live runs before that one failed on the sites themselves: once the OrangeHRM demo did not
+answer for a few minutes (page load timeouts), and once a save showed "Mobile: Should not exceed 25
+characters", which found a real bug: `clear()` does not reach Vue, so the number was typed after
+the old one. `UpdateProfileObjects` now deletes with key presses, and `UpdateProfile` puts the
+form's validation errors in the report when a save fails.
 
 Not validated: Safari (needs macOS; the code path is there), and running the Grid with Docker Desktop's host networking on Windows or macOS.
 
