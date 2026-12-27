@@ -44,7 +44,7 @@ Environment variables work too: `BROWSER=firefox HEADLESS=true ./mvnw test`.
 
 ## 5. Eclipse
 
-1. File > Import > Maven > Existing Maven Projects, pick `ExtentReports_WithPOM`.
+1. File > Import > Maven > Existing Maven Projects, pick `learn-extent-reports`.
 2. Install "TestNG for Eclipse" from the Marketplace.
 3. Right-click a class or suite > Run As > TestNG Test.
 
@@ -53,7 +53,7 @@ Eclipse's `.classpath`, `.project` and `.settings` files are made by the import 
 ## 6. VS Code
 
 1. Install the "Extension Pack for Java" (the repo recommends it in `.vscode/extensions.json`).
-2. Open the `ExtentReports_WithPOM` folder. The Testing panel lists the TestNG tests.
+2. Open the `learn-extent-reports` folder. The Testing panel lists the TestNG tests.
 
 ## 7. CI (GitHub Actions)
 

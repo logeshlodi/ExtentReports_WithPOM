@@ -1,6 +1,6 @@
 # ExtentReports with the Page Object Model
 
-[![CI](https://github.com/logeshlodi/ExtentReports_WithPOM/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/ExtentReports_WithPOM/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-extent-reports/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-extent-reports/actions/workflows/ci.yml)
 ![Java 21 | 25](https://img.shields.io/badge/Java-21%20%7C%2025-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
@@ -52,7 +52,7 @@ The full path, with what to read and try at each step, is in [docs/learning-road
 ## Folder structure
 
 ```
-ExtentReports_WithPOM/            repository root, the Maven project
+learn-extent-reports/            repository root, the Maven project
 ├── pom.xml                       versions, plugins, profiles (live, parallel)
 ├── mvnw, mvnw.cmd, .mvn/         Maven wrapper
 ├── suites/                       TestNG suite files
@@ -110,7 +110,7 @@ A test only talks to page objects. `BaseTest` gives it a fresh browser, `TestLis
 
 ## Running the tests
 
-All commands run from the `ExtentReports_WithPOM` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run from the `learn-extent-reports` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 |------|---------|
