@@ -2,11 +2,13 @@ package pages;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -57,14 +59,27 @@ public class LoginPage extends BasePage {
 
     /**
      * Logs out from the products page. Actions is used to show mouse-move-then-click.
-     * The menu slides in, so the test first waits until the Logout link has stopped moving:
-     * a click at a moving element's old position lands somewhere else.
+     *
+     * <p>Two waits a real app needs: the address changes before the new page can react to clicks,
+     * so the menu button is clicked again until the menu opens (an early click is lost); and the
+     * menu slides in, so the test waits until the Logout link has stopped moving, because a click
+     * at a moving element's old position lands somewhere else.
      */
     public LoginPage goToLoginPage_HomePage() {
         Log.info("Logging out to return to the login page.");
         wait.until(ExpectedConditions.urlContains("inventory"));
-        click(menuButton);
-        WebElement logout = waitVisibility(logoutButton);
+        WebElement logout = wait.until(d -> {
+            List<WebElement> links = d.findElements(logoutButton);
+            if (!links.isEmpty() && links.get(0).isDisplayed()) {
+                return links.get(0);
+            }
+            try {
+                d.findElement(menuButton).click();
+            } catch (WebDriverException e) {
+                // Not there yet, or covered by the opening menu: look again on the next poll.
+            }
+            return null;
+        });
         AtomicReference<Rectangle> last = new AtomicReference<>();
         wait.until(d -> logout.getRect().equals(last.getAndSet(logout.getRect())));
         new Actions(driver).moveToElement(logout).click().perform();

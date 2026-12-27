@@ -10,8 +10,9 @@ button { margin-top: 1rem; padding: 0.5rem 1.2rem; }
 .hidden { display: none; }
 nav a, ul.oxd-main-menu a { margin-right: 0.6rem; }
 ul.oxd-main-menu { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.bm-menu-wrap { position: fixed; top: 0; left: -16rem; width: 14rem; height: 100%; background: #f5f7fa; padding: 1rem;
-  transition: left 0.5s; }
-.bm-menu-wrap.open { left: 0; }
+/* Like Sauce Demo's menu: hidden while closed, shown at once when opened, then slides in. */
+.bm-menu-wrap { position: fixed; top: 0; left: 0; width: 14rem; height: 100%; background: #f5f7fa; padding: 1rem;
+  visibility: hidden; transform: translateX(-110%); transition: transform 0.5s; }
+.bm-menu-wrap.open { visibility: visible; transform: none; }
 .bm-item { display: block; margin: 0.4rem 0; }
 .oxd-form-loader { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.8); }
