@@ -58,7 +58,7 @@ jobs:
       - name: Run the suite files the classic TestNG way
         if: matrix.browser == 'chrome' && runner.os == 'Linux' && matrix.java == '25'
         shell: bash
-        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=testng_All.xml -Dextent.report.path=target/extent-reports/suite-report.html
+        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=suites/all.xml -Dextent.report.path=target/extent-reports/suite-report.html
       - name: Upload Extent report and logs
         if: always()
         uses: actions/upload-artifact@v7
@@ -87,7 +87,7 @@ jobs:
       - name: Run every local example three at a time
         run: ./mvnw -B -ntp verify -Pparallel
       - name: Run the parallel suite file
-        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=testng_Parallel.xml -Dextent.report.path=target/extent-reports/parallel-suite.html
+        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=suites/parallel.xml -Dextent.report.path=target/extent-reports/parallel-suite.html
       - name: Upload Extent report
         if: always()
         uses: actions/upload-artifact@v7
@@ -157,7 +157,7 @@ jobs:
       - name: Run every browser example on the live sites
         run: ./mvnw -B -ntp verify -Plive
       - name: Run the suite files on the live sites
-        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=testng_All.xml -Dextent.report.path=target/extent-reports/live-suite.html
+        run: ./mvnw -B -ntp -DskipTests test-compile exec:exec -Dsuite=suites/all.xml -Dextent.report.path=target/extent-reports/live-suite.html
       - name: Test totals
         if: always()
         run: |

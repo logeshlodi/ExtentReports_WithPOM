@@ -18,10 +18,10 @@ Commands run from the repository root. On Windows use `mvnw.cmd`, or `.\mvnw.cmd
 | Build, test and run plugin checks | `./mvnw verify` |
 | Headless | `./mvnw test -Dheadless=true` |
 | Firefox / Edge / Safari | `./mvnw test -Dbrowser=firefox` |
-| One class or method | `./mvnw test -Dtest=UpdateProfile` or `-Dtest=LoginTest#invalidLoginTest_EmptyUser` |
+| One class or method | `./mvnw test -Dtest=UpdateProfileTest` or `-Dtest=SauceDemoLoginTest#invalidLoginWithEmptyUsername` |
 | Parallel | `./mvnw test -Pparallel` |
 | Only the browser examples, on the live sites | `./mvnw test -Plive` |
-| A suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Main.xml` (local copies: `SITE=local ./mvnw ...`, since exec:exec starts its own JVM) |
+| A suite file | `./mvnw test-compile exec:exec -Dsuite=suites/page-factory.xml` (local copies: `SITE=local ./mvnw ...`, since exec:exec starts its own JVM) |
 | No retries | `./mvnw test -Dretry.max=0` |
 | Longer waits | `./mvnw test -Dtimeout.seconds=20` |
 
@@ -39,7 +39,7 @@ Environment variables work too: `BROWSER=firefox HEADLESS=true ./mvnw test`.
 
 1. File > Open, pick `pom.xml`, open as project.
 2. Project SDK: 21 or newer.
-3. The TestNG plugin is bundled. Right-click a test class or a `testng_*.xml` file > Run.
+3. The TestNG plugin is bundled. Right-click a test class or a `suites/*.xml` file > Run.
 4. To pass settings, edit the run configuration's VM options, e.g. `-Dbrowser=firefox -Dheadless=true`.
 
 ## 5. Eclipse
@@ -62,9 +62,9 @@ Eclipse's `.classpath`, `.project` and `.settings` files are made by the import 
 | Job | What it proves |
 |-----|----------------|
 | `test` matrix | On the local copies (`SITE=local`): builds on Linux and Windows, Java 21 and 25, Chrome, Firefox and Edge; the Linux Chrome job also runs the suite files with `exec:exec` |
-| `parallel` | On the local copies: everything passes three at a time (Surefire profile and `testng_Parallel.xml`) |
+| `parallel` | On the local copies: everything passes three at a time (Surefire profile and `suites/parallel.xml`) |
 | `grid` | On the local copies: everything passes on a Selenium Grid in Docker, Chrome and Firefox |
-| `live` | Every browser example on its live site (OrangeHRM demo, Sauce Demo, the-internet), with `-Plive` and with `testng_All.xml`; prints the test totals in the run summary; allowed to fail, because the sites are outside our control |
+| `live` | Every browser example on its live site (OrangeHRM demo, Sauce Demo, the-internet), with `-Plive` and with `suites/all.xml`; prints the test totals in the run summary; allowed to fail, because the sites are outside our control |
 
 Each job uploads its Extent report as an artifact: open the run, scroll to Artifacts and download it.
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Fluent page object login tests, on Sauce Demo and the-internet (or their local copies with SITE=local). TestListener comes from @Listeners on tests.BaseTest;
+  AnnotationTransformer can only be registered here (or on the command line).
+  Run: ./mvnw test-compile exec:exec -Dsuite=suites/fluent-login.xml
+-->
+<suite name="Test Suite">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.extentreports.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test name="SauceDemoLoginTest">
+    <classes>
+      <class name="io.github.logeshlodi.extentreports.tests.SauceDemoLoginTest"/>
+    </classes>
+  </test>
+</suite>

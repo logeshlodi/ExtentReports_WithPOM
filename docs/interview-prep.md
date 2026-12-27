@@ -9,16 +9,16 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 **Beginner**
 - *What is the Page Object Model?* A class per page (or part of a page) that holds its locators and the actions a user can take there. Tests call those actions and hold the assertions. When the UI changes, you fix one class instead of every test.
 - *What does `PageFactory.initElements` do?* It fills each `WebElement` field with a proxy. The element is looked up each time the field is used, not when the page is created.
-- *What happens to a field with no `@FindBy`?* PageFactory looks for an element whose id or name equals the field name (`LoginWithoutFindBy`).
+- *What happens to a field with no `@FindBy`?* PageFactory looks for an element whose id or name equals the field name (`LoginWithoutFindByTest`).
 
 **Intermediate**
 - *`@FindBys` vs `@FindAll`?* `@FindBys` chains locators (AND: inside the first, find the second). `@FindAll` returns elements matching any locator (OR). An element matching two locators comes back twice, which this repo's example shows.
 - *When is `@CacheLookup` dangerous?* When the element can be re-rendered. The cached reference goes stale and throws `StaleElementReferenceException`.
 - *Why were the static fields in the old page objects a bug?* Static fields are shared by every instance and thread, so parallel tests overwrite each other's elements.
-- *PageFactory or plain `By` fields?* `By` fields (as in `pages/LoginPage`) are explicit and work well with explicit waits. PageFactory is shorter, but its proxies hide when lookups happen. Selenium's docs no longer push PageFactory, so many teams prefer `By`.
+- *PageFactory or plain `By` fields?* `By` fields (as in `pages/SauceDemoLoginPage`) are explicit and work well with explicit waits. PageFactory is shorter, but its proxies hide when lookups happen. Selenium's docs no longer push PageFactory, so many teams prefer `By`.
 
 **Advanced**
-- *What is the Page Component Model?* Splitting reusable widgets (menus, tables, dialogs) into classes scoped to a root element (`pageComponents/MainMenu`). Pages compose components.
+- *What is the Page Component Model?* Splitting reusable widgets (menus, tables, dialogs) into classes scoped to a root element (`components/MainMenuComponent`). Pages compose components.
 - *Fluent page objects: pros and cons?* Readable chains and discoverability. But methods must return the right page after navigation, and very long chains hide where a failure happened.
 - *Should page objects assert?* Keep business assertions in tests. Small "am I on the right page" checks inside page objects are a common compromise (`verifyOnLoginPage`).
 
@@ -80,7 +80,7 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 - *Why `ThreadLocal<WebDriver>`?* Each thread gets its own browser, so parallel tests can't touch each other's driver.
 - *Browser per method or per class?* Per method isolates tests and allows method-level parallelism, at the cost of start-up time. Per class is faster but leaks state between tests.
 - *What makes a test parallel-safe?* No shared mutable state (static fields, shared test data, one user account), its own browser, and independent data.
-- *Are instance fields safe in parallel?* Not always. TestNG uses one instance of a test class for all its methods and data-provider rows. A `LoginPage` field set in `@BeforeMethod` was overwritten by another row's thread in this repo's first parallel run; it is now a method (`BaseTest.loginPage()`).
+- *Are instance fields safe in parallel?* Not always. TestNG uses one instance of a test class for all its methods and data-provider rows. A `SauceDemoLoginPage` field set in `@BeforeMethod` was overwritten by another row's thread in this repo's first parallel run; it is now a method (`BaseTest.loginPage()`).
 - *Singleton: where is it right here?* `ExtentManager` (one report per run) uses the holder idiom. Drivers should not be singletons.
 - *Factory pattern?* `DriverFactory` hides how browsers are built (local vs Grid, options per browser).
 - *Strategy pattern?* Different browser option builders behind one call are a simple form. A fuller version would be one `BrowserStrategy` class per browser.

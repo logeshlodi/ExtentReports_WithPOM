@@ -10,9 +10,9 @@
         All examples are tests, so all code lives in src/test/java.
     -->
     <groupId>io.github.logeshlodi</groupId>
-    <artifactId>extentreports-withpom</artifactId>
+    <artifactId>learn-extent-reports</artifactId>
     <version>2.0.0-SNAPSHOT</version>
-    <name>ExtentReports_WithPOM</name>
+    <name>learn-extent-reports</name>
     <description>Selenium + TestNG + ExtentReports learning project built on the Page Object Model</description>
 
     <properties>
@@ -40,10 +40,10 @@
             -Dsite=local or SITE=local uses the bundled local copies, no internet needed).
         -->
         <groups>local</groups>
-        <!-- Suite file for the exec:exec runner, e.g. -Dsuite=testng_Test.xml -->
-        <suite>testng_All.xml</suite>
+        <!-- Suite file for the exec:exec runner, e.g. -Dsuite=suites/fluent-login.xml -->
+        <suite>suites/all.xml</suite>
         <!-- Passed to TestNG by Surefire (JUnit Platform configuration parameters, one per line) -->
-        <testng.parameters>testng.listeners = listeners.AnnotationTransformer</testng.parameters>
+        <testng.parameters>testng.listeners = io.github.logeshlodi.extentreports.listeners.AnnotationTransformer</testng.parameters>
     </properties>
 
     <dependencyManagement>
@@ -167,7 +167,7 @@
                 </configuration>
             </plugin>
             <plugin>
-                <!-- Runs a TestNG suite file the classic way: ./mvnw test-compile exec:exec -Dsuite=testng_Test.xml -->
+                <!-- Runs a TestNG suite file the classic way: ./mvnw test-compile exec:exec -Dsuite=suites/fluent-login.xml -->
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>${exec-maven-plugin.version}</version>
@@ -200,7 +200,7 @@
             <id>parallel</id>
             <properties>
                 <testng.parameters>
-                    testng.listeners = listeners.AnnotationTransformer
+                    testng.listeners = io.github.logeshlodi.extentreports.listeners.AnnotationTransformer
                     testng.parallel = methods
                     testng.threadCount = 3
                 </testng.parameters>

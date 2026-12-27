@@ -15,22 +15,22 @@ Every browser example runs on a **live public practice site** by default: the [O
 
 | # | Topic | Where |
 |---|-------|-------|
-| 1 | PageFactory with no annotations (fields found by id or name) | `pageFactoryWithoutAnnotations/LoginWithoutFindBy` |
-| 2 | PageFactory with `@FindBy` and `How` | `pageObjects/LoginPageObjects`, `testCases/LoginTestCase` |
-| 3 | Two page objects in one flow, explicit waits | `pageObjects/UpdateProfileObjects`, `testCases/UpdateProfile` |
-| 4 | `@FindBys`, `@FindAll`, `@CacheLookup`, `AjaxElementLocatorFactory` | `pageObjects/AdvancedFindByObjects` |
-| 5 | Page Component Model | `pageComponents/MainMenu` |
-| 6 | Fluent page objects with a base page | `pages/BasePage`, `pages/LoginPage`, `tests/LoginTest` |
-| 7 | Hard and soft assertions (AssertJ) | `tests/LoginTest`, `testCases/AdvancedPageFactoryTest` |
-| 8 | Data-driven tests with `@DataProvider` | `tests/LoginTest.invalidLoginTest_DataDriven` |
-| 9 | ExtentReports 5, feature by feature (no browser) | `extentreports/examples/ExtentReportsFeaturesTest` |
-| 10 | Reporting from a TestNG listener, screenshots on failure | `listeners/TestListener`, `extentreports/*` |
-| 11 | Retrying failed tests | `listeners/Retry`, `listeners/AnnotationTransformer` |
+| 1 | PageFactory with no annotations (fields found by id or name) | `pagefactory/LoginWithoutFindByTest` |
+| 2 | PageFactory with `@FindBy` and `How` | `pages/OrangeHrmLoginPage`, `tests/OrangeHrmLoginTest` |
+| 3 | Two page objects in one flow, explicit waits | `pages/UpdateProfilePage`, `tests/UpdateProfileTest` |
+| 4 | `@FindBys`, `@FindAll`, `@CacheLookup`, `AjaxElementLocatorFactory` | `pages/AdvancedFindByPage` |
+| 5 | Page Component Model | `components/MainMenuComponent` |
+| 6 | Fluent page objects with a base page | `pages/BasePage`, `pages/SauceDemoLoginPage`, `tests/SauceDemoLoginTest` |
+| 7 | Hard and soft assertions (AssertJ) | `tests/SauceDemoLoginTest`, `tests/AdvancedPageFactoryTest` |
+| 8 | Data-driven tests with `@DataProvider` | `tests/SauceDemoLoginTest.invalidLoginDataDriven` |
+| 9 | ExtentReports 5, feature by feature (no browser) | `reports/examples/ExtentReportsFeaturesTest` |
+| 10 | Reporting from a TestNG listener, screenshots on failure | `listeners/TestListener`, `reports/*` |
+| 11 | Retrying failed tests | `listeners/RetryAnalyzer`, `listeners/AnnotationTransformer` |
 | 12 | Configuration from properties, `-D` flags and env vars | `config/Config`, `config.properties` |
 | 13 | Thread-safe drivers, headless, cross-browser | `driver/DriverFactory` |
-| 14 | Browser console logs | `logs/JSErrorLogs`, `pages/JavaScriptErrorPage` |
-| 15 | Logging with Log4j 2 | `logs/Log`, `log4j2.properties` |
-| 16 | Parallel execution | `-Pparallel`, `testng_Parallel.xml` |
+| 14 | Browser console logs | `logs/JsErrorLogUtils`, `pages/JavaScriptErrorPage` |
+| 15 | Logging with Log4j 2 | `logs/LogUtils`, `log4j2.properties` |
+| 16 | Parallel execution | `-Pparallel`, `suites/parallel.xml` |
 | 17 | Selenium Grid in Docker | `docker-compose.yml` |
 | 18 | CI with GitHub Actions | `.github/workflows/ci.yml` |
 
@@ -55,25 +55,24 @@ The full path, with what to read and try at each step, is in [docs/learning-road
 ExtentReports_WithPOM/            repository root, the Maven project
 ├── pom.xml                       versions, plugins, profiles (live, parallel)
 ├── mvnw, mvnw.cmd, .mvn/         Maven wrapper
-├── testng_Main.xml               PageFactory examples
-├── testng_Test.xml               fluent page object login tests
-├── testng_Parallel.xml           every browser example, 3 at a time
-├── testng_All.xml                every example
+├── suites/                       TestNG suite files
+│   ├── page-factory.xml          PageFactory examples
+│   ├── fluent-login.xml          fluent page object login tests
+│   ├── parallel.xml              every browser example, 3 at a time
+│   └── all.xml                   every example
 ├── docker-compose.yml            Selenium Grid (hub, Chrome, Firefox)
 └── src/test/
-    ├── java/
+    ├── java/io/github/logeshlodi/extentreports/
     │   ├── config/               Config: -D > env var > config.properties
     │   ├── driver/               DriverFactory: one browser per thread
-    │   ├── practice/             PracticeSite: live site or local copy, and the local web server
-    │   ├── pageFactoryWithoutAnnotations/
-    │   ├── pageObjects/          PageFactory page objects
-    │   ├── pageComponents/       reusable UI components
-    │   ├── testCases/            tests for the PageFactory page objects
-    │   ├── pages/                fluent page objects
-    │   ├── tests/                BaseTest and fluent tests
-    │   ├── listeners/            TestListener, Retry, AnnotationTransformer
-    │   ├── extentreports/        ExtentManager, ExtentTestManager, examples/
-    │   └── logs/                 Log, JSErrorLogs
+    │   ├── practice/             PracticeSiteServer: live site or local copy, and the local web server
+    │   ├── pagefactory/          LoginWithoutFindByTest: PageFactory with no annotations
+    │   ├── pages/                page objects: PageFactory (OrangeHRM) and fluent (Sauce Demo)
+    │   ├── components/           reusable UI components
+    │   ├── tests/                BaseTest and every browser test
+    │   ├── listeners/            TestListener, RetryAnalyzer, AnnotationTransformer
+    │   ├── reports/              ExtentManager, ExtentTestManager, examples/
+    │   └── logs/                 LogUtils, JsErrorLogUtils
     └── resources/
         ├── config.properties
         ├── log4j2.properties
@@ -81,6 +80,8 @@ ExtentReports_WithPOM/            repository root, the Maven project
         └── practice-site/        local copies: hrm (OrangeHRM), saucedemo, the-internet
 docs/                             roadmap, interview prep, execution guide, report
 ```
+
+Every Java package sits under `io.github.logeshlodi.extentreports`, so the "Where" column in the table above is relative to `src/test/java/io/github/logeshlodi/extentreports/`.
 
 ## Architecture
 
@@ -117,15 +118,15 @@ All commands run from the `ExtentReports_WithPOM` folder. On Windows use `mvnw.c
 | The same, offline on the local copies | `./mvnw test -Dsite=local` |
 | The same, without browser windows | `./mvnw test -Dheadless=true` |
 | Another browser | `./mvnw test -Dbrowser=firefox` (or `edge`, `safari`) |
-| One class | `./mvnw test -Dtest=LoginTest` |
-| One method | `./mvnw test -Dtest=LoginTest#invalidLoginTest_EmptyUser` |
+| One class | `./mvnw test -Dtest=SauceDemoLoginTest` |
+| One method | `./mvnw test -Dtest=SauceDemoLoginTest#invalidLoginWithEmptyUsername` |
 | Only the ExtentReports feature examples (no browser) | `./mvnw test -Dtest=ExtentReportsFeaturesTest` |
 | In parallel | `./mvnw test -Pparallel` |
 | Only the browser examples, on the live sites | `./mvnw test -Plive` |
-| A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Test.xml` (offline: `SITE=local ./mvnw ...`) |
+| A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=suites/fluent-login.xml` (offline: `SITE=local ./mvnw ...`) |
 | On a Selenium Grid | `docker compose up -d` then `./mvnw test -Dgrid.url=http://localhost:4444` |
 
-In an IDE, right-click any test class or `testng_*.xml` file and run it with the TestNG plugin.
+In an IDE, right-click any test class or `suites/*.xml` file and run it with the TestNG plugin.
 
 ## Reports
 
@@ -161,14 +162,14 @@ The original examples used phptravels.net, the nopCommerce admin demo and the Or
 
 | Example | Was | Now (live) | Local copy (`-Dsite=local`) |
 |---------|-----|------------|-----------------------------|
-| `LoginWithoutFindBy` | OrangeHRM demo (live) and a local HRM page | [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/) login, Admin / admin123 | `hrm/auth/login.html` |
-| `LoginTestCase` (login, wrong password) | phptravels.net, then a local copy | OrangeHRM demo login | `hrm/auth/login.html` |
-| `UpdateProfile` | phptravels "My Profile" (phone, city) | OrangeHRM My Info > Contact Details (mobile, city) | `hrm/pim/contactDetails.html` |
-| `AdvancedPageFactoryTest` | phptravels account menu and profile | OrangeHRM side menu (`MainMenu`) and Contact Details | `hrm/dashboard`, `hrm/pim` |
-| `LoginTest` (fluent, data-driven) | nopCommerce admin demo, then a local copy | [Sauce Demo](https://www.saucedemo.com/) login, standard_user / secret_sauce | `saucedemo/` |
-| `LoginTest.consoleErrorTest_PageScriptFails` | nopCommerce console message | [the-internet's JavaScript error page](https://the-internet.herokuapp.com/javascript_error) | `the-internet/javascript_error.html` |
+| `LoginWithoutFindByTest` | OrangeHRM demo (live) and a local HRM page | [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/) login, Admin / admin123 | `hrm/auth/login.html` |
+| `OrangeHrmLoginTest` (login, wrong password) | phptravels.net, then a local copy | OrangeHRM demo login | `hrm/auth/login.html` |
+| `UpdateProfileTest` | phptravels "My Profile" (phone, city) | OrangeHRM My Info > Contact Details (mobile, city) | `hrm/pim/contactDetails.html` |
+| `AdvancedPageFactoryTest` | phptravels account menu and profile | OrangeHRM side menu (`MainMenuComponent`) and Contact Details | `hrm/dashboard`, `hrm/pim` |
+| `SauceDemoLoginTest` (fluent, data-driven) | nopCommerce admin demo, then a local copy | [Sauce Demo](https://www.saucedemo.com/) login, standard_user / secret_sauce | `saucedemo/` |
+| `SauceDemoLoginTest.consoleErrorWhenPageScriptFails` | nopCommerce console message | [the-internet's JavaScript error page](https://the-internet.herokuapp.com/javascript_error) | `the-internet/javascript_error.html` |
 
-`practice.PracticeSite.page(...)` picks the live URL from `config.properties`, or, with `site=local`, the local copy that `PracticeSite` serves from `src/test/resources/practice-site` on `127.0.0.1` inside the test JVM. The local copies keep the live pages' structure, locators and messages, and add the same kind of delays (a loader, a sliding menu), so the tests have to wait properly either way. The OrangeHRM demo is shared and resets itself; `UpdateProfile` saves plain practice values there.
+`practice.PracticeSiteServer.page(...)` picks the live URL from `config.properties`, or, with `site=local`, the local copy that `PracticeSiteServer` serves from `src/test/resources/practice-site` on `127.0.0.1` inside the test JVM. The local copies keep the live pages' structure, locators and messages, and add the same kind of delays (a loader, a sliding menu), so the tests have to wait properly either way. The OrangeHRM demo is shared and resets itself; `UpdateProfileTest` saves plain practice values there.
 
 ## Troubleshooting
 
@@ -197,7 +198,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 
 - [Learning roadmap](docs/learning-roadmap.md)
 - [Interview preparation](docs/interview-prep.md)
-- [Enterprise perspective](docs/enterprise-perspective.md)
+- [Enterprise notes](docs/enterprise-notes.md)
 - [Execution guide (IDE, CI, Docker)](docs/execution-guide.md)
 - [Validation report](docs/validation-report.md)
 - [Laptop files and other ways](docs/laptop-files.md)
@@ -205,7 +206,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 
 ## Future enhancements
 
-- WebDriver BiDi console and network listeners (cross-browser replacement for `JSErrorLogs`)
+- WebDriver BiDi console and network listeners (cross-browser replacement for `JsErrorLogUtils`)
 - Shadow DOM, frames, windows and file upload pages on the practice site
 - Allure as a second report next to Extent
 - Visual checks and accessibility scans

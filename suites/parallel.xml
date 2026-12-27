@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Parallel execution: up to 3 test methods at once, data provider rows 3 at once.
+  Safe because DriverFactory and ExtentTestManager keep one browser and one report entry per thread.
+  Run: ./mvnw test-compile exec:exec -Dsuite=suites/parallel.xml (add SITE=local for the local copies)
+-->
+<suite name="Parallel examples" parallel="methods" thread-count="3" data-provider-thread-count="3">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.extentreports.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test name="Every browser example, in parallel">
+    <groups>
+      <run>
+        <include name="local"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="io.github.logeshlodi.extentreports.pagefactory"/>
+      <package name="io.github.logeshlodi.extentreports.tests"/>
+    </packages>
+  </test>
+</suite>

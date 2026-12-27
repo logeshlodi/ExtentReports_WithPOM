@@ -2,6 +2,8 @@
 
 Modernization of ExtentReports_WithPOM, December 2026. Every number here comes from the GitHub Actions runs on the three modernization pull requests.
 
+> Class, package and suite file names below are the ones used at the time of this report. They were renamed later to the shared naming convention; the CHANGELOG's Unreleased entry maps each old name to its new one.
+
 ## Executive summary
 
 | Area | Before (Apr 2024) | After | Notes |
