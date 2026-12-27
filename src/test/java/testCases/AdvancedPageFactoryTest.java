@@ -9,10 +9,10 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import pageComponents.AccountMenu;
+import pageComponents.MainMenu;
 import pageObjects.AdvancedFindByObjects;
 import pageObjects.LoginPageObjects;
-import practice.PracticeSite;
+import pageObjects.UpdateProfileObjects;
 import tests.BaseTest;
 
 /**
@@ -21,43 +21,54 @@ import tests.BaseTest;
  * <p>Soft assertions (AssertJ {@code SoftAssertions}) check everything and report all failures at
  * the end, instead of stopping at the first. Useful for checking many fields of one page;
  * use hard assertions when later steps depend on the result.
+ *
+ * <p>Dec 2026: these ran on a local copy of phptravels.net (which blocks automated browsers). They
+ * now run on the public OrangeHRM demo, or its local copy with {@code -Dsite=local}: its side menu
+ * is the component, and My Info > Contact Details is the page for the annotations.
  */
 public class AdvancedPageFactoryTest extends BaseTest {
 
-    private void logIn(WebDriver driver) {
-        driver.get(PracticeSite.url("travel/login.html"));
-        new LoginPageObjects(driver).login(LoginTestCase.EMAIL, LoginTestCase.PASSWORD);
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(By.id("account-menu")));
+    private static WebDriverWait wait(WebDriver driver) {
+        return new WebDriverWait(driver, Duration.ofSeconds(30));
     }
 
-    @Test(groups = "local", description = "Page Component Model: the account menu as its own class")
-    public void accountMenuComponent() {
+    private void logIn(WebDriver driver) {
+        new LoginPageObjects(driver).open().loginAsDemoAdmin();
+        wait(driver).until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("ul.oxd-main-menu")));
+    }
+
+    @Test(groups = {"local", "live"}, description = "Page Component Model: the side menu as its own class")
+    public void mainMenuComponent() {
         WebDriver driver = getDriver();
         logIn(driver);
 
-        AccountMenu menu = new AccountMenu(driver);
+        MainMenu menu = new MainMenu(driver);
         SoftAssertions softly = new SoftAssertions();
-        softly.assertThat(menu.itemNames()).containsExactly("My Bookings", "My Profile", "Logout");
-        menu.open("My Profile");
-        softly.assertThat(driver.getCurrentUrl()).endsWith("profile.html");
+        softly.assertThat(menu.itemNames()).contains("Admin", "PIM", "Leave", "My Info", "Dashboard");
+        menu.open("My Info");
+        wait(driver).until(ExpectedConditions.urlContains("viewPersonalDetails"));
+        softly.assertThat(driver.getCurrentUrl()).contains("/pim/viewPersonalDetails");
         softly.assertAll();
     }
 
-    @Test(groups = "local", description = "@FindBys, @FindAll, @CacheLookup and AjaxElementLocatorFactory")
+    @Test(groups = {"local", "live"}, description = "@FindBys, @FindAll, @CacheLookup and AjaxElementLocatorFactory")
     public void advancedAnnotations() {
         WebDriver driver = getDriver();
         logIn(driver);
-        new AccountMenu(driver).open("My Profile");
+        new MainMenu(driver).open("My Info");
+        wait(driver).until(ExpectedConditions.elementToBeClickable(By.linkText("Contact Details"))).click();
+        wait(driver).until(ExpectedConditions.urlContains("contactDetails"));
+        wait(driver).until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("form.oxd-form")));
+        wait(driver).until(ExpectedConditions.invisibilityOfElementLocated(UpdateProfileObjects.loader()));
 
         AdvancedFindByObjects page = new AdvancedFindByObjects(driver, 10);
         SoftAssertions softly = new SoftAssertions();
-        softly.assertThat(page.heading()).isEqualTo("My Profile");
-        softly.assertThat(page.formInputs()).hasSize(2);
-        // phone matches two of the three locators (name=phone and input[type='tel']), so @FindAll
-        // returns it twice: 3 elements, 2 distinct.
-        softly.assertThat(page.phoneOrCity()).hasSize(3);
-        softly.assertThat(page.phoneOrCity().stream().distinct()).hasSize(2);
+        softly.assertThat(page.heading()).isEqualTo("Contact Details");
+        // Street 1 and 2, City, State, Zip, Home, Mobile, Work, Work Email, Other Email.
+        softly.assertThat(page.formInputs()).hasSize(10);
+        // Mobile matches two of the three locators, so @FindAll returns it twice: 3 elements, 2 distinct.
+        softly.assertThat(page.mobileOrCity()).hasSize(3);
+        softly.assertThat(page.mobileOrCity().stream().distinct()).hasSize(2);
         softly.assertAll();
     }
 }

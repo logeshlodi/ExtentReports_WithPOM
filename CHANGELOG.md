@@ -1,5 +1,21 @@
 # Changelog
 
+## Every example on a live site (December 2026)
+
+- Before: CI ran every browser example only against local copies of phptravels and the nopCommerce
+  admin demo (both block automated browsers); only one test (`loginLiveOrangeHrm`) ran live.
+- Now every browser example opens a live public practice site by default, and the same test runs on
+  a local copy with `-Dsite=local` (`SITE=local` in the fast CI jobs). The live CI job runs all of
+  them with `-Plive` and with `testng_All.xml`.
+  - PageFactory examples (`LoginWithoutFindBy`, `LoginTestCase`, `UpdateProfile`,
+    `AdvancedPageFactoryTest`): the OrangeHRM demo (login, side menu, My Info > Contact Details).
+    `AccountMenu` became `MainMenu`; `loginLiveOrangeHrm` merged into `LoginWithoutFindBy.login`.
+  - Fluent login tests (`LoginTest`): Sauce Demo, with its messages; `verifyLoginUserName` and
+    `verifyLoginPassword` became `verifyErrorMessage`.
+  - Console error check: the-internet's JavaScript error page (`pages/JavaScriptErrorPage`, new test
+    `consoleErrorTest_PageScriptFails`).
+  - Local copies rewritten to mirror those pages (`hrm/`, `saucedemo/`, `the-internet/`).
+
 ## Laptop files reviewed (December 2026)
 
 - `docs/laptop-files.md` records the `laptop-files` branch commit: the laptop pom compared with the

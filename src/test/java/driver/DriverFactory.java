@@ -4,6 +4,7 @@ import java.net.URI;
 import java.net.MalformedURLException;
 import java.time.Duration;
 import java.util.Locale;
+import java.util.Map;
 import java.util.logging.Level;
 
 import org.openqa.selenium.Capabilities;
@@ -84,6 +85,14 @@ public final class DriverFactory {
                 if (headless) {
                     o.addArguments("--headless=new", "--window-size=1920,1080");
                 }
+                // Dec 2026: Chrome's password manager checks a typed password against known
+                // leaks and, for a public demo password such as Sauce Demo's, opens a "Change
+                // your password" dialog over the page that swallows the next clicks. Tests use
+                // throwaway demo logins, so the password manager is turned off.
+                o.setExperimentalOption("prefs", Map.of(
+                        "credentials_enable_service", false,
+                        "profile.password_manager_enabled", false,
+                        "profile.password_manager_leak_detection", false));
                 // Lets logs.JSErrorLogs read the browser console (Chrome only).
                 LoggingPreferences logs = new LoggingPreferences();
                 logs.enable(LogType.BROWSER, Level.ALL);

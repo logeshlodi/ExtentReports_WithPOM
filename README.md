@@ -9,7 +9,7 @@
 
 A learning project for UI test automation with **Selenium WebDriver**, **TestNG** and **ExtentReports 5**, built around the **Page Object Model**. It started in 2021 as a practice repo and was modernized in December 2026. It still follows the same learning path, from a bare PageFactory page to a small framework with listeners, retries, reports, parallel runs and a Selenium Grid.
 
-Every example runs **offline**. The tests start a tiny web server with practice pages, so no demo website has to be up.
+Every browser example runs on a **live public practice site** by default: the [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/), [Sauce Demo](https://www.saucedemo.com/) and [the-internet](https://the-internet.herokuapp.com/). Each one also runs **offline** with `-Dsite=local`: the tests then start a tiny web server with local copies of those pages, same locators, so no website has to be up.
 
 ## What you will learn
 
@@ -19,7 +19,7 @@ Every example runs **offline**. The tests start a tiny web server with practice 
 | 2 | PageFactory with `@FindBy` and `How` | `pageObjects/LoginPageObjects`, `testCases/LoginTestCase` |
 | 3 | Two page objects in one flow, explicit waits | `pageObjects/UpdateProfileObjects`, `testCases/UpdateProfile` |
 | 4 | `@FindBys`, `@FindAll`, `@CacheLookup`, `AjaxElementLocatorFactory` | `pageObjects/AdvancedFindByObjects` |
-| 5 | Page Component Model | `pageComponents/AccountMenu` |
+| 5 | Page Component Model | `pageComponents/MainMenu` |
 | 6 | Fluent page objects with a base page | `pages/BasePage`, `pages/LoginPage`, `tests/LoginTest` |
 | 7 | Hard and soft assertions (AssertJ) | `tests/LoginTest`, `testCases/AdvancedPageFactoryTest` |
 | 8 | Data-driven tests with `@DataProvider` | `tests/LoginTest.invalidLoginTest_DataDriven` |
@@ -28,7 +28,7 @@ Every example runs **offline**. The tests start a tiny web server with practice 
 | 11 | Retrying failed tests | `listeners/Retry`, `listeners/AnnotationTransformer` |
 | 12 | Configuration from properties, `-D` flags and env vars | `config/Config`, `config.properties` |
 | 13 | Thread-safe drivers, headless, cross-browser | `driver/DriverFactory` |
-| 14 | Browser console logs | `logs/JSErrorLogs` |
+| 14 | Browser console logs | `logs/JSErrorLogs`, `pages/JavaScriptErrorPage` |
 | 15 | Logging with Log4j 2 | `logs/Log`, `log4j2.properties` |
 | 16 | Parallel execution | `-Pparallel`, `testng_Parallel.xml` |
 | 17 | Selenium Grid in Docker | `docker-compose.yml` |
@@ -57,14 +57,14 @@ ExtentReports_WithPOM/            repository root, the Maven project
 ├── mvnw, mvnw.cmd, .mvn/         Maven wrapper
 ├── testng_Main.xml               PageFactory examples
 ├── testng_Test.xml               fluent page object login tests
-├── testng_Parallel.xml           everything local, 3 at a time
-├── testng_All.xml                every local example
+├── testng_Parallel.xml           every browser example, 3 at a time
+├── testng_All.xml                every example
 ├── docker-compose.yml            Selenium Grid (hub, Chrome, Firefox)
 └── src/test/
     ├── java/
     │   ├── config/               Config: -D > env var > config.properties
     │   ├── driver/               DriverFactory: one browser per thread
-    │   ├── practice/             PracticeSite: local web server for the practice pages
+    │   ├── practice/             PracticeSite: live site or local copy, and the local web server
     │   ├── pageFactoryWithoutAnnotations/
     │   ├── pageObjects/          PageFactory page objects
     │   ├── pageComponents/       reusable UI components
@@ -78,7 +78,7 @@ ExtentReports_WithPOM/            repository root, the Maven project
         ├── config.properties
         ├── log4j2.properties
         ├── extent/spark-config.xml
-        └── practice-site/        travel, hrm and store-admin practice pages
+        └── practice-site/        local copies: hrm (OrangeHRM), saucedemo, the-internet
 docs/                             roadmap, interview prep, execution guide, report
 ```
 
@@ -90,7 +90,7 @@ flowchart LR
     B -->|@BeforeMethod| DF[DriverFactory<br/>ThreadLocal WebDriver]
     DF --> C[Config]
     T --> P[Page objects<br/>PageFactory / fluent / components]
-    P --> PS[PracticeSite<br/>127.0.0.1]
+    P --> PS[PracticeSite<br/>live site or 127.0.0.1 copy]
     B -.->|@Listeners| L[TestListener]
     L --> ETM[ExtentTestManager<br/>ThreadLocal ExtentTest]
     ETM --> EM[ExtentManager<br/>one ExtentReports]
@@ -104,7 +104,7 @@ A test only talks to page objects. `BaseTest` gives it a fresh browser, `TestLis
 
 - JDK 21 or newer (`java -version`). Temurin is a good free choice.
 - Chrome, Firefox or Edge. Selenium Manager downloads the matching driver.
-- Internet only for the first build (Maven downloads) and for the optional live example.
+- Internet for the first build (Maven downloads) and for the live practice sites (the default). With `-Dsite=local` the tests run offline.
 - Docker, only for the Selenium Grid example.
 
 ## Running the tests
@@ -113,15 +113,16 @@ All commands run from the `ExtentReports_WithPOM` folder. On Windows use `mvnw.c
 
 | What | Command |
 |------|---------|
-| Every offline example | `./mvnw test` |
+| Every example (browser examples on the live sites) | `./mvnw test` |
+| The same, offline on the local copies | `./mvnw test -Dsite=local` |
 | The same, without browser windows | `./mvnw test -Dheadless=true` |
 | Another browser | `./mvnw test -Dbrowser=firefox` (or `edge`, `safari`) |
 | One class | `./mvnw test -Dtest=LoginTest` |
 | One method | `./mvnw test -Dtest=LoginTest#invalidLoginTest_EmptyUser` |
 | Only the ExtentReports feature examples (no browser) | `./mvnw test -Dtest=ExtentReportsFeaturesTest` |
 | In parallel | `./mvnw test -Pparallel` |
-| The live OrangeHRM demo (needs internet) | `./mvnw test -Plive` |
-| A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Test.xml` |
+| Only the browser examples, on the live sites | `./mvnw test -Plive` |
+| A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Test.xml` (offline: `SITE=local ./mvnw ...`) |
 | On a Selenium Grid | `docker compose up -d` then `./mvnw test -Dgrid.url=http://localhost:4444` |
 
 In an IDE, right-click any test class or `testng_*.xml` file and run it with the TestNG plugin.
@@ -149,13 +150,25 @@ Settings live in `src/test/resources/config.properties`. Any key can be overridd
 | `timeout.seconds` | `10` | Explicit wait for page objects |
 | `retry.max` | `1` | Re-runs of a failed test (`0` turns retry off) |
 | `extent.report.path` | `target/extent-reports/extent-report.html` | Where the report goes |
-| `hrm.live.*` | OrangeHRM demo | URL and the demo login printed on that site |
+| `site` | `live` | `live` = the public practice sites; `local` = the local copies on 127.0.0.1 (CI's fast jobs set `SITE=local`) |
+| `hrm.*`, `sauce.*`, `jserror.url` | the live sites | URL and the demo login each site prints on its own login page |
 
 Real secrets should never go in this file. Pass them as environment variables, for example from GitHub Actions secrets.
 
-## The practice site
+## The practice sites
 
-The original examples used phptravels.net, the nopCommerce admin demo and the OrangeHRM demo. In December 2026 the first two blocked automated browsers. `practice.PracticeSite` now serves `src/test/resources/practice-site` on `127.0.0.1` from inside the test JVM. The pages keep the old field names, ids and messages, so the page objects barely changed. They also add delays and a disabled button, so the tests have to wait properly. The OrangeHRM example still runs against the real site with `-Plive`.
+The original examples used phptravels.net, the nopCommerce admin demo and the OrangeHRM demo. The first two now block automated browsers, so in December 2026 their examples moved to similar, well-known practice sites (checked from GitHub Actions):
+
+| Example | Was | Now (live) | Local copy (`-Dsite=local`) |
+|---------|-----|------------|-----------------------------|
+| `LoginWithoutFindBy` | OrangeHRM demo (live) and a local HRM page | [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/) login, Admin / admin123 | `hrm/auth/login.html` |
+| `LoginTestCase` (login, wrong password) | phptravels.net, then a local copy | OrangeHRM demo login | `hrm/auth/login.html` |
+| `UpdateProfile` | phptravels "My Profile" (phone, city) | OrangeHRM My Info > Contact Details (mobile, city) | `hrm/pim/contactDetails.html` |
+| `AdvancedPageFactoryTest` | phptravels account menu and profile | OrangeHRM side menu (`MainMenu`) and Contact Details | `hrm/dashboard`, `hrm/pim` |
+| `LoginTest` (fluent, data-driven) | nopCommerce admin demo, then a local copy | [Sauce Demo](https://www.saucedemo.com/) login, standard_user / secret_sauce | `saucedemo/` |
+| `LoginTest.consoleErrorTest_PageScriptFails` | nopCommerce console message | [the-internet's JavaScript error page](https://the-internet.herokuapp.com/javascript_error) | `the-internet/javascript_error.html` |
+
+`practice.PracticeSite.page(...)` picks the live URL from `config.properties`, or, with `site=local`, the local copy that `PracticeSite` serves from `src/test/resources/practice-site` on `127.0.0.1` inside the test JVM. The local copies keep the live pages' structure, locators and messages, and add the same kind of delays (a loader, a sliding menu), so the tests have to wait properly either way. The OrangeHRM demo is shared and resets itself; `UpdateProfile` saves plain practice values there.
 
 ## Troubleshooting
 
@@ -165,9 +178,9 @@ The original examples used phptravels.net, the nopCommerce admin demo and the Or
 | Tests time out on a slow machine | `-Dtimeout.seconds=20` |
 | `Parameter "suiteXmlFiles" is not supported` | Surefire 3.6+ cannot read testng.xml. Use `exec:exec -Dsuite=...` (see above). |
 | A listener runs three times in your own project | The JUnit Platform does two discovery "dry runs". Return early when `testng.mode.dryrun` is `true`, as `TestListener` does. |
-| The Grid cannot open the practice pages | The Grid containers need host networking (`docker-compose.yml` uses it), so Linux or Docker Desktop with host networking on. |
+| The Grid cannot open the local copies | The Grid containers need host networking (`docker-compose.yml` uses it), so Linux or Docker Desktop with host networking on. |
 | Edge fails to start on Linux CI | See the "Let Edge start" step in `ci.yml`. |
-| The live test fails | The public demo may be down or slow; the live CI job never blocks a merge. |
+| A live test fails | The public site may be down, slow or changed; run it on the local copy (`-Dsite=local`) to tell your code from the site. The live CI job never blocks a merge. |
 
 More in [docs/execution-guide.md](docs/execution-guide.md).
 
@@ -199,7 +212,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 
 ## Credits
 
-The listener, retry and ExtentManager design follows the "Extent Reports with TestNG" tutorial series on [SW Test Academy](https://www.swtestacademy.com/), which this repo was first built from. The practice pages are original, plain pages that keep the field names of the demo sites they replace.
+The listener, retry and ExtentManager design follows the "Extent Reports with TestNG" tutorial series on [SW Test Academy](https://www.swtestacademy.com/), which this repo was first built from. The local copies are plain pages written for this repo that keep the structure and messages of the OrangeHRM demo, Sauce Demo (Sauce Labs) and the-internet (Dave Haeffner, kept by Sauce Labs), the public practice sites the examples use.
 
 ## License
 

@@ -13,14 +13,15 @@ Commands run from the repository root. On Windows use `mvnw.cmd`, or `.\mvnw.cmd
 | Goal | Command |
 |------|---------|
 | Compile only | `./mvnw test-compile` |
-| All local tests | `./mvnw test` |
+| Every example, browser examples on the live sites (default) | `./mvnw test` |
+| The same on the local copies (offline) | `./mvnw test -Dsite=local` (or `SITE=local`) |
 | Build, test and run plugin checks | `./mvnw verify` |
 | Headless | `./mvnw test -Dheadless=true` |
 | Firefox / Edge / Safari | `./mvnw test -Dbrowser=firefox` |
 | One class or method | `./mvnw test -Dtest=UpdateProfile` or `-Dtest=LoginTest#invalidLoginTest_EmptyUser` |
 | Parallel | `./mvnw test -Pparallel` |
-| Live OrangeHRM example | `./mvnw test -Plive` |
-| A suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Main.xml` |
+| Only the browser examples, on the live sites | `./mvnw test -Plive` |
+| A suite file | `./mvnw test-compile exec:exec -Dsuite=testng_Main.xml` (local copies: `SITE=local ./mvnw ...`, since exec:exec starts its own JVM) |
 | No retries | `./mvnw test -Dretry.max=0` |
 | Longer waits | `./mvnw test -Dtimeout.seconds=20` |
 
@@ -60,10 +61,10 @@ Eclipse's `.classpath`, `.project` and `.settings` files are made by the import 
 
 | Job | What it proves |
 |-----|----------------|
-| `test` matrix | Builds on Linux and Windows, Java 21 and 25, Chrome, Firefox and Edge; the Linux Chrome job also runs the suite files with `exec:exec` |
-| `parallel` | Everything passes three at a time (Surefire profile and `testng_Parallel.xml`) |
-| `grid` | Everything passes on a Selenium Grid in Docker, Chrome and Firefox |
-| `live` | The OrangeHRM demo example; allowed to fail, because the site is outside our control |
+| `test` matrix | On the local copies (`SITE=local`): builds on Linux and Windows, Java 21 and 25, Chrome, Firefox and Edge; the Linux Chrome job also runs the suite files with `exec:exec` |
+| `parallel` | On the local copies: everything passes three at a time (Surefire profile and `testng_Parallel.xml`) |
+| `grid` | On the local copies: everything passes on a Selenium Grid in Docker, Chrome and Firefox |
+| `live` | Every browser example on its live site (OrangeHRM demo, Sauce Demo, the-internet), with `-Plive` and with `testng_All.xml`; prints the test totals in the run summary; allowed to fail, because the sites are outside our control |
 
 Each job uploads its Extent report as an artifact: open the run, scroll to Artifacts and download it.
 
@@ -79,7 +80,7 @@ docker compose down
 
 Watch a session live: open http://localhost:4444/ui, pick the running session and use the camera icon (VNC, password `secret`).
 
-The compose file uses host networking so the browsers in the containers can open `127.0.0.1`, where the tests serve the practice site. That needs Linux, or Docker Desktop 4.34+ with host networking turned on. Without it, run the Grid tests from Linux or CI.
+The compose file uses host networking so the browsers in the containers can open `127.0.0.1`, where the tests serve the local copies of the practice pages (the Grid job uses `SITE=local`). That needs Linux, or Docker Desktop 4.34+ with host networking turned on. Without it, run the Grid tests from Linux or CI.
 
 ## 9. Troubleshooting
 

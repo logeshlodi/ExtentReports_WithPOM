@@ -3,13 +3,13 @@
 <!--
   Parallel execution: up to 3 test methods at once, data provider rows 3 at once.
   Safe because DriverFactory and ExtentTestManager keep one browser and one report entry per thread.
-  Run: ./mvnw test-compile exec:exec -Dsuite=testng_Parallel.xml
+  Run: ./mvnw test-compile exec:exec -Dsuite=testng_Parallel.xml (add SITE=local for the local copies)
 -->
 <suite name="Parallel examples" parallel="methods" thread-count="3" data-provider-thread-count="3">
   <listeners>
     <listener class-name="listeners.AnnotationTransformer"/>
   </listeners>
-  <test name="Everything local, in parallel">
+  <test name="Every browser example, in parallel">
     <groups>
       <run>
         <include name="local"/>

@@ -4,7 +4,7 @@ Work through the steps in order. Each one names the files to read, the command t
 
 ## Stage 1: setup
 
-**1. Install and build.** Install JDK 21+ and one browser. Run `./mvnw -v`, then `./mvnw test -Dheadless=true`. All local tests should pass.
+**1. Install and build.** Install JDK 21+ and one browser. Run `./mvnw -v`, then `./mvnw test -Dheadless=true`. All tests should pass. Browser examples open the live practice sites; add `-Dsite=local` to use the local copies offline.
 *Try:* open `target/extent-reports/extent-report.html` and find each test.
 
 **2. Project setup.** Read `pom.xml` top to bottom: versions in `<properties>`, test-scoped dependencies, Surefire's `<groups>` and the `live` and `parallel` profiles.
@@ -23,7 +23,7 @@ Work through the steps in order. Each one names the files to read, the command t
 
 **6. Advanced PageFactory.** Read `pageObjects/AdvancedFindByObjects`: `@FindBys`, `@FindAll`, `@CacheLookup` and `AjaxElementLocatorFactory`.
 
-**7. Page Component Model.** Read `pageComponents/AccountMenu`. A component is found from its own root element, so its locators can't match the rest of the page.
+**7. Page Component Model.** Read `pageComponents/MainMenu` (OrangeHRM's side menu). A component is found from its own root element, so its locators can't match the rest of the page.
 *Try:* write a `ProfileForm` component for the profile page.
 
 **8. Fluent page objects.** Read `pages/BasePage`, `pages/LoginPage` and `tests/LoginTest`. Every method returns a page, so a test reads as one sentence.

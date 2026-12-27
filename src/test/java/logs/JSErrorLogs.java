@@ -26,8 +26,10 @@ public final class JSErrorLogs {
         return driver.manage().logs().get(LogType.BROWSER);
     }
 
-    public static boolean isLoginErrorLog(WebDriver driver) {
+    /** True when the console has an entry containing {@code text}. Reading the log empties it. */
+    public static boolean hasError(WebDriver driver, String text) {
         return getLogs(driver).getAll().stream()
-                .anyMatch(entry -> entry.getMessage().contains("An invalid email address was specified"));
+                .peek(entry -> Log.info("Console: " + entry.getLevel() + " " + entry.getMessage()))
+                .anyMatch(entry -> entry.getMessage().contains(text));
     }
 }
