@@ -18,7 +18,7 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 - *PageFactory or plain `By` fields?* `By` fields (as in `pages/LoginPage`) are explicit and work well with explicit waits. PageFactory is shorter, but its proxies hide when lookups happen. Selenium's docs no longer push PageFactory, so many teams prefer `By`.
 
 **Advanced**
-- *What is the Page Component Model?* Splitting reusable widgets (menus, tables, dialogs) into classes scoped to a root element (`pageComponents/AccountMenu`). Pages compose components.
+- *What is the Page Component Model?* Splitting reusable widgets (menus, tables, dialogs) into classes scoped to a root element (`pageComponents/MainMenu`). Pages compose components.
 - *Fluent page objects: pros and cons?* Readable chains and discoverability. But methods must return the right page after navigation, and very long chains hide where a failure happened.
 - *Should page objects assert?* Keep business assertions in tests. Small "am I on the right page" checks inside page objects are a common compromise (`verifyOnLoginPage`).
 
@@ -98,7 +98,7 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 ## 7. Selenium Grid, Docker and CI
 
 - *What is Selenium Grid 4 made of?* A hub (router, distributor, session map, event bus) and nodes that run browsers. `RemoteWebDriver` talks to the hub.
-- *Why host networking in `docker-compose.yml`?* The practice site listens on 127.0.0.1 of the test machine. Containers on a bridge network can't reach that address.
+- *Why host networking in `docker-compose.yml`?* The local copies are served on 127.0.0.1 of the test machine. Containers on a bridge network can't reach that address.
 - *What does the CI matrix buy you?* The same tests on Linux and Windows, Java 21 and 25, Chrome, Firefox and Edge, so a break shows up where it happens.
 - *Why does the live job never block merges?* An outside site's outage is not a code defect. It is a signal to watch, not a gate.
 
@@ -107,7 +107,7 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 ## Real enterprise scenarios
 
 1. *Tests pass locally and fail in CI.* Check headless window size, timing (CI is slower), missing fonts or locales, and leftovers from parallel runs. Use the report's screenshots and logs from the artifact.
-2. *A demo or staging site goes down.* Separate tests that need the outside world (`live` group) from those that don't. Stub or self-host what you can, as the practice site does.
+2. *A demo or staging site goes down.* Separate tests that need the outside world (`live` group) from those that don't. Stub or self-host what you can, as the local copies here do (`-Dsite=local`): the same tests and locators, the page served from 127.0.0.1.
 3. *The report is 300 MB.* Base64 screenshots on every step. Screenshot on failure only, or switch to file paths and compress artifacts.
 4. *Flaky test.* Find the cause (usually a missing wait or shared data). Retry only as a temporary measure, and track retried tests. In this repo, one data-provider row failed on every parallel run and passed on retry; the retry hid a real thread-safety bug until the `retried` tag gave it away.
 

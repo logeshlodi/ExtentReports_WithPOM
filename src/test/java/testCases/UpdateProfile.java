@@ -44,7 +44,10 @@ public class UpdateProfile extends BaseTest {
         profile.enterDetails("1234567890", "Kings Landing");
         profile.submit();
 
-        assertThat(wait.until(ExpectedConditions.visibilityOf(profile.message())).getText())
-                .isEqualTo("Successfully Updated");
+        // Saving ends in one of two ways: the "Successfully Updated" toast, or errors under fields.
+        // Waiting for either, then asserting, makes a failed save say why in the report.
+        wait.until(d -> profile.isMessageShown() || !profile.fieldErrors().isEmpty());
+        assertThat(profile.fieldErrors()).as("validation errors on the form").isEmpty();
+        assertThat(profile.message().getText()).isEqualTo("Successfully Updated");
     }
 }

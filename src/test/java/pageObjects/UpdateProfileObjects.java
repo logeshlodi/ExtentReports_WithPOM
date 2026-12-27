@@ -1,6 +1,9 @@
 package pageObjects;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -36,6 +39,11 @@ public class UpdateProfileObjects {
     @FindBy(css = ".oxd-toast .oxd-text--toast-message")
     private WebElement message;
 
+    // OrangeHRM writes a field's validation error ("Should not exceed 25 characters", "Already
+    // exists"...) under the field. A list field is never null: it is empty when nothing matches.
+    @FindBy(css = "form .oxd-input-field-error-message")
+    private List<WebElement> fieldErrors;
+
     public UpdateProfileObjects(WebDriver driver) {
         PageFactory.initElements(driver, this);
     }
@@ -59,6 +67,23 @@ public class UpdateProfileObjects {
 
     public WebElement message() {
         return message;
+    }
+
+    /** True once the "saved" toast shows. A missing element is "not yet", not an error. */
+    public boolean isMessageShown() {
+        try {
+            return message.isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    /** The form's validation errors, each as "Label: message", e.g. "Work Email: Already exists". */
+    public List<String> fieldErrors() {
+        return fieldErrors.stream()
+                .map(error -> error.findElement(By.xpath("./ancestor::div[contains(@class,'oxd-input-group')]//label")).getText()
+                        + ": " + error.getText())
+                .toList();
     }
 
     public void openMyInfo() {
