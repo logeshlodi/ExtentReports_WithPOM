@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased
+
+### Changed: shared naming convention (December 2026)
+
+Folders, classes, methods and variables now follow the naming convention shared by all the
+learning repos. No test, URL, locator, assertion or checked message changed, and CI runs the same
+tests as before.
+
+- Maven artifactId `extentreports-withpom` is now `learn-extent-reports` (groupId `io.github.logeshlodi`).
+- Every package moved under `io.github.logeshlodi.extentreports`. `pageObjects` and `pages` merged
+  into `pages`; `testCases` and `tests` merged into `tests`; `pageFactoryWithoutAnnotations` is now
+  `pagefactory`, `pageComponents` is now `components` and `extentreports` is now `reports`.
+- Classes renamed to end in their role:
+  `LoginWithoutFindBy` -> `LoginWithoutFindByTest`, `LoginPageObjects` -> `OrangeHrmLoginPage`,
+  `UpdateProfileObjects` -> `UpdateProfilePage`, `AdvancedFindByObjects` -> `AdvancedFindByPage`,
+  `LoginPage` -> `SauceDemoLoginPage`, `LoginTestCase` -> `OrangeHrmLoginTest`,
+  `UpdateProfile` -> `UpdateProfileTest`, `LoginTest` -> `SauceDemoLoginTest`,
+  `MainMenu` -> `MainMenuComponent`, `Retry` -> `RetryAnalyzer`, `Log` -> `LogUtils`,
+  `JSErrorLogs` -> `JsErrorLogUtils`, `PracticeSite` -> `PracticeSiteServer`.
+- Methods: `goToURL` -> `open`, `loginToURL` -> `login`, `goToLoginPage_HomePage` -> `logout`,
+  `verifyLogError` -> `verifyConsoleError`, `methodLevelSetup`/`teardown` -> `startBrowser`/`quitBrowser`;
+  test methods lost their underscores (for example `invalidLoginTest_EmptyUser` ->
+  `invalidLoginWithEmptyUsername`, `invalidLoginTest_DataDriven` -> `invalidLoginDataDriven`).
+- Unclear variables got descriptive names (`o` -> `browserOptions`, `in` -> `pageStream`,
+  `userNameId` -> `usernameInput`, `OUT` -> `REPORT_DIR` and others).
+- Suite files moved to `suites/` with kebab-case names: `testng_All.xml` -> `suites/all.xml`,
+  `testng_Main.xml` -> `suites/page-factory.xml`, `testng_Parallel.xml` -> `suites/parallel.xml`,
+  `testng_Test.xml` -> `suites/fluent-login.xml`. Use `-Dsuite=suites/all.xml` with `exec:exec`.
+- `docs/enterprise-perspective.md` is now `docs/enterprise-notes.md`.
+- Migration: update imports to the new packages, and pass the listener as
+  `io.github.logeshlodi.extentreports.listeners.AnnotationTransformer`.
+
 ## Every example on a live site (December 2026)
 
 - Before: CI ran every browser example only against local copies of phptravels and the nopCommerce

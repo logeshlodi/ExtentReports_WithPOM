@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- PageFactory examples, on the OrangeHRM demo (or its local copy with SITE=local). Run: ./mvnw test-compile exec:exec -Dsuite=suites/page-factory.xml (or right-click in the IDE) -->
+<suite name="PageFactory examples">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.extentreports.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test name="PageFactory">
+    <groups>
+      <run>
+        <include name="local"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.extentreports.pagefactory.LoginWithoutFindByTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.OrangeHrmLoginTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.UpdateProfileTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.AdvancedPageFactoryTest"/>
+    </classes>
+  </test>
+</suite>

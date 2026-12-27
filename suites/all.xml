@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Every example (browser tests and the ExtentReports feature examples). Browser tests open the live practice sites, or their local copies with SITE=local. Run: ./mvnw test-compile exec:exec (suites/all.xml is the default suite) -->
+<suite name="All examples">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.extentreports.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test name="ExtentReports features (no browser)">
+    <classes>
+      <class name="io.github.logeshlodi.extentreports.reports.examples.ExtentReportsFeaturesTest"/>
+    </classes>
+  </test>
+  <suite-files>
+    <suite-file path="page-factory.xml"/>
+    <suite-file path="fluent-login.xml"/>
+  </suite-files>
+</suite>
