@@ -13,13 +13,17 @@ import org.openqa.selenium.WebElement;
  *
  * <p>All lookups start from {@code root}, so "a" means "a link inside this menu", never any
  * link on the page.
+ *
+ * <p>Dec 2026: this was {@code AccountMenu}, the account menu of phptravels.net (then a local copy),
+ * which blocks automated browsers. It is now the side menu of the OrangeHRM demo, on every page
+ * after login, so the class was renamed to say what it is.
  */
-public class AccountMenu {
+public class MainMenu {
 
     private final WebElement root;
 
-    public AccountMenu(WebDriver driver) {
-        this.root = driver.findElement(By.id("account-menu"));
+    public MainMenu(WebDriver driver) {
+        this.root = driver.findElement(By.cssSelector("ul.oxd-main-menu"));
     }
 
     public List<String> itemNames() {

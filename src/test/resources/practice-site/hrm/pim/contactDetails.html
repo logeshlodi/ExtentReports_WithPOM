@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OrangeHRM</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--
+  Local copy of OrangeHRM's My Info > Contact Details page. Like the live page: the inputs have no
+  id, name or type (find them from their label), the form is covered by a loader while the saved
+  values load, the form has 10 inputs (the side menu's search box and the attachments check box
+  are outside it), and Save shows a "Successfully Updated" toast.
+-->
+<header><h6 class="oxd-topbar-header-breadcrumb-module">PIM</h6></header>
+<aside class="oxd-sidepanel"><nav class="oxd-navbar-nav" aria-label="Sidepanel">
+  <input class="oxd-input" placeholder="Search">
+  <ul class="oxd-main-menu">
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Admin</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">PIM</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Leave</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Time</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Recruitment</span></a></li>
+    <li><a class="oxd-main-menu-item" href="../pim/viewPersonalDetails.html"><span class="oxd-main-menu-item--name">My Info</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Performance</span></a></li>
+    <li><a class="oxd-main-menu-item" href="../dashboard/index.html"><span class="oxd-main-menu-item--name">Dashboard</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Directory</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Maintenance</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Claim</span></a></li>
+    <li><a class="oxd-main-menu-item" href="#"><span class="oxd-main-menu-item--name">Buzz</span></a></li>
+  </ul>
+</nav></aside>
+<nav class="orangehrm-tabs">
+  <a class="orangehrm-tabs-item" href="viewPersonalDetails.html">Personal Details</a>
+  <a class="orangehrm-tabs-item --active" href="contactDetails.html">Contact Details</a>
+</nav>
+<h6 class="orangehrm-main-title">Contact Details</h6>
+<form class="oxd-form" novalidate>
+  <h6 class="orangehrm-sub-title">Address</h6>
+  <div class="oxd-input-group"><div><label class="oxd-label">Street 1</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">Street 2</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">City</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">State/Province</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">Zip/Postal Code</label></div><div><input class="oxd-input"></div></div>
+  <h6 class="orangehrm-sub-title">Telephone</h6>
+  <div class="oxd-input-group"><div><label class="oxd-label">Home</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">Mobile</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">Work</label></div><div><input class="oxd-input"></div></div>
+  <h6 class="orangehrm-sub-title">Email</h6>
+  <div class="oxd-input-group"><div><label class="oxd-label">Work Email</label></div><div><input class="oxd-input"></div></div>
+  <div class="oxd-input-group"><div><label class="oxd-label">Other Email</label></div><div><input class="oxd-input"></div></div>
+  <button type="submit" class="oxd-button oxd-button--secondary">Save</button>
+</form>
+<h6 class="orangehrm-main-title">Attachments</h6>
+<table><tr><th><input type="checkbox"></th><th>File Name</th></tr></table>
+<div class="oxd-form-loader"></div>
+<div class="oxd-toast hidden">
+  <p class="oxd-text--toast-title">Success</p>
+  <p class="oxd-text--toast-message">Successfully Updated</p>
+</div>
+<script>
+  var form = document.querySelector('form.oxd-form');
+  // The saved values arrive after a moment, then the loader goes away.
+  setTimeout(function () {
+    var inputs = form.querySelectorAll('input');
+    inputs[7].value = '112-898-7612';
+    inputs[8].value = 'demo@example.com';
+    document.querySelector('.oxd-form-loader').remove();
+  }, 800);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    setTimeout(function () { document.querySelector('.oxd-toast').classList.remove('hidden'); }, 300);
+  });
+</script>
+</body>
+</html>

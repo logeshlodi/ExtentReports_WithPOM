@@ -3,12 +3,15 @@
 <head><meta charset="utf-8"><title>Practice site</title><link rel="stylesheet" href="/style.css"></head>
 <body>
 <h1>Practice site for ExtentReports_WithPOM</h1>
-<p class="note">Local pages served by <code>practice.PracticeSite</code>. They keep the locators of the demo
-sites this project used first, so the page objects stay the same while the tests run offline.</p>
+<p class="note">Local copies, served by <code>practice.PracticeSite</code>, of the live practice pages the
+examples use. They keep the live pages' locators and messages, so the same tests run here with
+<code>-Dsite=local</code> (offline, used by the fast CI jobs) and on the live sites by default.</p>
 <ul>
-  <li><a href="/travel/login.html">Travel demo: login and update profile</a> (PageFactory with @FindBy)</li>
-  <li><a href="/hrm/login.html">HRM demo: login</a> (PageFactory without annotations)</li>
-  <li><a href="/store-admin/login.html">Store admin demo: login validation</a> (fluent page objects)</li>
+  <li><a href="/hrm/auth/login.html">OrangeHRM demo: login, side menu, My Info contact details</a>
+    (live: opensource-demo.orangehrmlive.com)</li>
+  <li><a href="/saucedemo/index.html">Sauce Demo: login messages and logout</a> (live: www.saucedemo.com)</li>
+  <li><a href="/the-internet/javascript_error.html">The Internet: a page with a JavaScript error</a>
+    (live: the-internet.herokuapp.com)</li>
 </ul>
 </body>
 </html>

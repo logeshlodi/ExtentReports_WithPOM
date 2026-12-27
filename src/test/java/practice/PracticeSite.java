@@ -12,14 +12,19 @@ import java.util.concurrent.Executors;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
+import config.Config;
+
 /**
- * A tiny web server, started inside the test JVM, that serves the practice pages in
+ * Picks where a browser example goes (a live practice site or its local copy), and serves the
+ * local copies: a tiny web server, started inside the test JVM, for the pages in
  * {@code src/test/resources/practice-site}.
  *
- * <p>Why: the demo sites this project first used (phptravels, the nopCommerce admin demo)
- * now block automated browsers, and any public demo can change or go offline. Local pages
- * keep the examples runnable offline and in CI, with the same locators the old sites had.
- * It binds to 127.0.0.1 on a free port, so nothing outside the machine can reach it.
+ * <p>Dec 2026: the examples now run on live public practice sites by default (OrangeHRM demo,
+ * Sauce Demo, the-internet). The demo sites this project first used (phptravels, the nopCommerce
+ * admin demo) block automated browsers, so their examples moved to those sites. The local copies
+ * keep the live pages' locators, so {@code -Dsite=local} (or {@code SITE=local}) runs the same
+ * tests offline, which the fast CI jobs do. The server binds to 127.0.0.1 on a free port, so
+ * nothing outside the machine can reach it.
  */
 public final class PracticeSite {
 
@@ -33,7 +38,20 @@ public final class PracticeSite {
     private PracticeSite() {
     }
 
-    /** Full URL of a practice page, e.g. {@code url("travel/login.html")}. Starts the server once. */
+    /** True when {@code site=local}: use the local copies instead of the live sites. */
+    public static boolean isLocal() {
+        return "local".equalsIgnoreCase(Config.get("site", "live"));
+    }
+
+    /**
+     * The page an example opens: the live URL from config.properties (key {@code liveUrlKey}),
+     * or, with {@code site=local}, the local copy at {@code localPath}.
+     */
+    public static String page(String liveUrlKey, String localPath) {
+        return isLocal() ? url(localPath) : Config.get(liveUrlKey);
+    }
+
+    /** Full URL of a local copy, e.g. {@code url("hrm/auth/login.html")}. Starts the server once. */
     public static synchronized String url(String path) {
         if (server == null) {
             server = start();

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Swag Labs</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--
+  Local copy of the Sauce Demo login (https://www.saucedemo.com/), December 2026: the same ids and
+  the same "Epic sadface" messages in h3[data-test='error']. Demo users printed on the live page:
+  standard_user and locked_out_user, password secret_sauce.
+-->
+<h1>Swag Labs</h1>
+<p class="note">Local copy of the Sauce Demo login. Demo login: standard_user / secret_sauce</p>
+<form aria-label="Login">
+  <input placeholder="Username" data-test="username" id="user-name" type="text" name="user-name">
+  <input placeholder="Password" data-test="password" id="password" type="password" name="password">
+  <div class="error-message-container"></div>
+  <input data-test="login-button" id="login-button" type="submit" value="Login" name="login-button">
+</form>
+<script>
+  var form = document.querySelector('form');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var user = document.getElementById('user-name').value;
+    var password = document.getElementById('password').value;
+    var box = document.querySelector('.error-message-container');
+    box.innerHTML = '';
+    var message = null;
+    if (user === '') {
+      message = 'Epic sadface: Username is required';
+    } else if (password === '') {
+      message = 'Epic sadface: Password is required';
+    } else if (password === 'secret_sauce' && user === 'locked_out_user') {
+      message = 'Epic sadface: Sorry, this user has been locked out.';
+    } else if (password !== 'secret_sauce' || user !== 'standard_user') {
+      message = 'Epic sadface: Username and password do not match any user in this service';
+    }
+    if (message) {
+      var h3 = document.createElement('h3');
+      h3.setAttribute('data-test', 'error');
+      h3.className = 'error';
+      h3.textContent = message;
+      box.appendChild(h3);
+    } else {
+      sessionStorage.setItem('sauceUser', user);
+      location.href = 'inventory.html';
+    }
+  });
+</script>
+</body>
+</html>

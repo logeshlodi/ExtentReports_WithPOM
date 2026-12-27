@@ -19,50 +19,38 @@ import tests.BaseTest;
 /**
  * PageFactory without any annotation: a WebElement field with no {@code @FindBy} is looked up
  * by an element whose id or name equals the field name. Here {@code username} and
- * {@code password} match the inputs' name, and {@code btnLogin} matches the button's id.
+ * {@code password} match the inputs' name on the OrangeHRM demo login page.
  *
- * <p>Why it is only a learning example: renaming a Java field silently changes the locator.
- * Real page objects should say what they look for with {@code @FindBy} or a {@code By}.
+ * <p>Why it is only a learning example: renaming a Java field silently changes the locator, and an
+ * element with neither an id nor a name cannot be found this way at all. OrangeHRM's Login button
+ * is such an element, so it is found with an explicit By.
+ *
+ * <p>Dec 2026: the local-only {@code login()} (a practice page whose button had a {@code btnLogin}
+ * id) and the live-only {@code loginLiveOrangeHrm()} became this one test. It runs on the live
+ * OrangeHRM demo by default, and on its local copy (same names, a button with no id) with
+ * {@code -Dsite=local}.
  */
 public class LoginWithoutFindBy extends BaseTest {
 
     // Instance fields (the old version used static ones, which PageFactory shares across tests).
     private WebElement username;
     private WebElement password;
-    private WebElement btnLogin;
 
-    @Test(groups = "local", description = "PageFactory with no @FindBy: fields found by id or name")
+    @Test(groups = {"local", "live"}, description = "OrangeHRM demo: PageFactory with no @FindBy, fields found by name")
     public void login() {
         WebDriver driver = getDriver();
-        driver.get(PracticeSite.url("hrm/login.html"));
-        PageFactory.initElements(driver, this);
-
-        username.sendKeys("learner");
-        password.sendKeys("Practice@123");
-        btnLogin.click();
-
-        assertThat(wait(driver).until(ExpectedConditions.visibilityOfElementLocated(By.tagName("h6"))).getText())
-                .isEqualTo("Dashboard");
-    }
-
-    /**
-     * The same idea on the public OrangeHRM demo (needs the internet, run with -Plive).
-     * Its login button has no id or name, so it is found with an explicit By.
-     */
-    @Test(groups = "live", description = "Live OrangeHRM demo: PageFactory with no @FindBy")
-    public void loginLiveOrangeHrm() {
-        WebDriver driver = getDriver();
-        driver.get(Config.get("hrm.live.url"));
+        driver.get(PracticeSite.page("hrm.url", "hrm/auth/login.html"));
         PageFactory.initElements(driver, this);
 
         // The demo is a single-page app: wait until the form has been drawn.
         wait(driver).until(ExpectedConditions.visibilityOf(username));
-        username.sendKeys(Config.get("hrm.live.username"));
-        password.sendKeys(Config.get("hrm.live.password"));
+        username.sendKeys(Config.get("hrm.username"));
+        password.sendKeys(Config.get("hrm.password"));
         driver.findElement(By.cssSelector("button[type='submit']")).click();
 
         wait(driver).until(ExpectedConditions.urlContains("/dashboard"));
-        assertThat(driver.getCurrentUrl()).contains("/dashboard");
+        assertThat(wait(driver).until(ExpectedConditions.visibilityOfElementLocated(By.tagName("h6"))).getText())
+                .isEqualTo("Dashboard");
     }
 
     private static WebDriverWait wait(WebDriver driver) {

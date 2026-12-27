@@ -33,7 +33,12 @@
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
 
-        <!-- Test selection: "local" runs against the bundled practice site (no internet needed) -->
+        <!--
+            Test selection. "local": every example (browser examples are in both groups, the
+            ExtentReports feature examples only here). "live" (-Plive): only the browser examples.
+            Where they go is the "site" setting (config.properties: live by default;
+            -Dsite=local or SITE=local uses the bundled local copies, no internet needed).
+        -->
         <groups>local</groups>
         <!-- Suite file for the exec:exec runner, e.g. -Dsuite=testng_Test.xml -->
         <suite>testng_All.xml</suite>
@@ -184,7 +189,7 @@
 
     <profiles>
         <profile>
-            <!-- ./mvnw test -Plive : the examples that need the internet (OrangeHRM demo) -->
+            <!-- ./mvnw test -Plive : every browser example, on its live practice site (OrangeHRM, Sauce Demo, the-internet) -->
             <id>live</id>
             <properties>
                 <groups>live</groups>

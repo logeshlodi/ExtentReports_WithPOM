@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OrangeHRM</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--
+  Local copy of the OrangeHRM demo login (https://opensource-demo.orangehrmlive.com/), December 2026.
+  Same structure as the live page: the inputs have only a name, the Login button has neither an id
+  nor a name, "Required" under an empty field and an "Invalid credentials" alert for a wrong login.
+-->
+<h1>Login</h1>
+<p class="note">Local copy of the OrangeHRM demo login. Demo login printed on the live page: Admin / admin123</p>
+<div class="oxd-alert oxd-alert--error hidden" role="alert">
+  <p class="oxd-text oxd-text--p oxd-alert-content-text">Invalid credentials</p>
+</div>
+<form class="oxd-form" novalidate method="post">
+  <div class="oxd-input-group">
+    <label class="oxd-label">Username</label>
+    <div><input class="oxd-input" name="username" placeholder="Username"></div>
+    <span class="oxd-input-field-error-message error hidden">Required</span>
+  </div>
+  <div class="oxd-input-group">
+    <label class="oxd-label">Password</label>
+    <div><input class="oxd-input" type="password" name="password" placeholder="Password"></div>
+    <span class="oxd-input-field-error-message error hidden">Required</span>
+  </div>
+  <button type="submit" class="oxd-button oxd-button--main orangehrm-login-button">Login</button>
+</form>
+<script>
+  var form = document.querySelector('form');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var alert = document.querySelector('.oxd-alert');
+    alert.classList.add('hidden');
+    var empty = false;
+    form.querySelectorAll('.oxd-input-group').forEach(function (group) {
+      var blank = group.querySelector('input').value === '';
+      group.querySelector('.oxd-input-field-error-message').classList.toggle('hidden', !blank);
+      empty = empty || blank;
+    });
+    if (empty) { return; }
+    var ok = form.username.value === 'Admin' && form.password.value === 'admin123';
+    // A short delay, like the live single-page app's server round trip, so tests must wait.
+    setTimeout(function () {
+      if (ok) { location.href = '../dashboard/index.html'; } else { alert.classList.remove('hidden'); }
+    }, 600);
+  });
+</script>
+</body>
+</html>

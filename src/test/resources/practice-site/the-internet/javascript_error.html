@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>The Internet</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--
+  Local copy of https://the-internet.herokuapp.com/javascript_error : its script reads a property
+  of undefined when the page loads, so the browser console gets
+  "Uncaught TypeError: Cannot read properties of undefined (reading 'xyz')".
+-->
+<p>This page has a JavaScript error in the onload event. This is often a problem to using normal Javascript injection techniques.</p>
+<script>
+  window.onload = function () {
+    var missing;
+    document.title = missing.xyz;
+  };
+</script>
+</body>
+</html>

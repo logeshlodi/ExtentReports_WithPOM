@@ -8,3 +8,10 @@ button { margin-top: 1rem; padding: 0.5rem 1.2rem; }
 .error { color: #b42318; }
 .success { color: #067647; }
 .hidden { display: none; }
+nav a, ul.oxd-main-menu a { margin-right: 0.6rem; }
+ul.oxd-main-menu { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.bm-menu-wrap { position: fixed; top: 0; left: -16rem; width: 14rem; height: 100%; background: #f5f7fa; padding: 1rem;
+  transition: left 0.5s; }
+.bm-menu-wrap.open { left: 0; }
+.bm-item { display: block; margin: 0.4rem 0; }
+.oxd-form-loader { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.8); }
