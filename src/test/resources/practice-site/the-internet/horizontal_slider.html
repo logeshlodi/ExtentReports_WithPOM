@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/horizontal_slider: a range input from 0 to 5 in
+       steps of 0.5, and #range showing its value. -->
+  <div class="example">
+    <h3>Horizontal Slider</h3>
+    <h4 class="subheader">Set the focus on the slider (by clicking on it) and use the arrow keys to move it right and left.</h4>
+    <div class="sliderContainer">
+      <input type="range" min="0.0" max="5.0" step="0.5" value="0" style="width: 300px"
+             oninput="showValue(this.value)" onchange="showValue(this.value)">
+      <span id="range">0</span>
+    </div>
+  </div>
+  <script>function showValue(value) { document.getElementById('range').textContent = value; }</script>
+</body>
+</html>

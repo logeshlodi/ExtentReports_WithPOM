@@ -25,13 +25,22 @@ import io.github.logeshlodi.extentreports.config.Config;
  * keep the live pages' locators, so {@code -Dsite=local} (or {@code SITE=local}) runs the same
  * tests offline, which the fast CI jobs do. The server binds to 127.0.0.1 on a free port, so
  * nothing outside the machine can reach it.
+ *
+ * <p>Dec 2026 (every common control): pages named {@code basic_auth} are only sent with the demo
+ * login {@code admin} / {@code admin}, as on the live the-internet site.
  */
 public final class PracticeSiteServer {
 
     private static final Map<String, String> CONTENT_TYPES = Map.of(
             "html", "text/html; charset=utf-8",
             "css", "text/css; charset=utf-8",
-            "js", "text/javascript; charset=utf-8");
+            "js", "text/javascript; charset=utf-8",
+            "txt", "text/plain; charset=utf-8",
+            "png", "image/png",
+            "jpg", "image/jpeg");
+
+    /** "admin:admin" in Base64: the demo login the-internet.herokuapp.com/basic_auth prints. */
+    private static final String BASIC_AUTH = "Basic YWRtaW46YWRtaW4=";
 
     private static HttpServer server;
 
@@ -83,6 +92,12 @@ public final class PracticeSiteServer {
         }
         if (path.contains("..")) {
             send(exchange, 400, "text/plain", "Bad path".getBytes());
+            return;
+        }
+        if (path.contains("basic_auth") && !BASIC_AUTH.equals(exchange.getRequestHeaders().getFirst("Authorization"))) {
+            // Dec 2026: the copy of the-internet's basic_auth page asks for its demo login, like the live site.
+            exchange.getResponseHeaders().set("WWW-Authenticate", "Basic realm=\"Restricted Area\"");
+            send(exchange, 401, "text/plain", "Not authorized".getBytes());
             return;
         }
         try (InputStream pageStream = PracticeSiteServer.class.getResourceAsStream("/practice-site" + path)) {

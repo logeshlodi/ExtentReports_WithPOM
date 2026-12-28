@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Upload Form</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/upload.html: a
+       file input that takes several files (multiple). The example only chooses the files and does
+       not press Go!, so nothing is sent to the live site. -->
+  <form action="upload.html" method="post" name="upload_form" enctype="multipart/form-data" onsubmit="return false">
+    <div>
+      Enter a file to upload (local practice copy):
+      <div><input id="upload" name="upload" type="file" multiple=""></div>
+      <div><input id="go" type="submit" value="Go!"></div>
+    </div>
+  </form>
+</body>
+</html>

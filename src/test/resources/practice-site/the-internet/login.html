@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/login. Same ids, button
+       and messages. tomsmith / SuperSecretPassword! is the demo login the live page prints for
+       everyone. The live site checks it on its server; this copy checks it in the page. -->
+  <div id="flash-messages"></div>
+  <div class="example">
+    <h2>Login Page (local practice copy)</h2>
+    <h4 class="subheader">This is where you can log into the secure area. Enter <em>tomsmith</em> for the username and <em>SuperSecretPassword!</em> for the password.</h4>
+    <form name="login" id="login" action="secure.html" method="get" onsubmit="return signIn()">
+      <div><label for="username">Username</label> <input type="text" name="username" id="username"></div>
+      <div><label for="password">Password</label> <input type="password" name="password" id="password"></div>
+      <button class="radius" type="submit"><i class="fa fa-2x fa-sign-in"> Login</i></button>
+    </form>
+  </div>
+  <script>
+    function signIn() {
+      const user = document.getElementById('username').value;
+      const ok = user === 'tomsmith';
+      if (ok && document.getElementById('password').value === 'SuperSecretPassword!') {
+        location.href = 'secure.html';
+        return false;
+      }
+      document.getElementById('flash-messages').innerHTML = '<div class="flash error" id="flash">'
+        + (ok ? 'Your password is invalid!' : 'Your username is invalid!') + '\n<a href="#" class="close">×</a></div>';
+      return false;
+    }
+  </script>
+</body>
+</html>

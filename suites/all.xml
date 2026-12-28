@@ -33,5 +33,6 @@
   <suite-files>
     <suite-file path="page-factory.xml"/>
     <suite-file path="fluent-login.xml"/>
+    <suite-file path="controls.xml"/>
   </suite-files>
 </suite>

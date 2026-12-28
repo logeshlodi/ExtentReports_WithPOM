@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BasicMouseInterfaceTest</title>
+  <style>
+    #draggable { width: 60px; height: 60px; padding: .5em; margin: 10px; border: 1px solid #999; position: relative; cursor: move; }
+    #droppable { width: 75px; height: 75px; padding: .5em; margin: 10px; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/mouse_interaction.html, the page the Selenium
+       documentation uses for its mouse-action examples. Same ids and status texts: a click,
+       double click or right click on #clickable writes "clicked", "double-clicked" or
+       "context-clicked" into #click-status; hovering #hover writes "hovered" into #move-status;
+       dropping #draggable on #droppable writes "dropped" into #drop-status. The live page uses
+       jQuery UI for the drag; this copy does the same with plain mouse events. -->
+  <h2>Mouse Clicks</h2>
+  <div>
+    <input type="text" id="clickable" placeholder="Clickable"
+           onclick="clickStatus('clicked')" ondblclick="clickStatus('double-clicked')"
+           oncontextmenu="clickStatus('context-clicked'); return false;">
+    <strong id="click-status">&nbsp;</strong>
+  </div>
+  <h2>Drag &amp; Drop</h2>
+  <strong id="drop-status">&nbsp;</strong>
+  <div id="draggable">Draggable</div>
+  <div id="droppable">Droppable</div>
+  <h2>Mouse Position</h2>
+  <div>
+    <input type="button" id="hover" value="Hoverable" onmouseover="moveStatus('hovered')">
+    <strong id="move-status">&nbsp;</strong>
+  </div>
+  <script>
+    function clickStatus(message) { document.getElementById('click-status').textContent = message; }
+    function moveStatus(message) { document.getElementById('move-status').textContent = message; }
+    const box = document.getElementById('draggable');
+    const target = document.getElementById('droppable');
+    let start = null;
+    box.addEventListener('mousedown', e => {
+      start = { x: e.clientX, y: e.clientY, left: parseInt(box.style.left || 0), top: parseInt(box.style.top || 0) };
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', e => {
+      if (start) {
+        box.style.left = (start.left + e.clientX - start.x) + 'px';
+        box.style.top = (start.top + e.clientY - start.y) + 'px';
+      }
+    });
+    document.addEventListener('mouseup', e => {
+      if (!start) { return; }
+      start = null;
+      const r = target.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        document.getElementById('drop-status').textContent = 'dropped';
+      }
+    });
+  </script>
+</body>
+</html>

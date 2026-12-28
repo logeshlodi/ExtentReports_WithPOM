@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Advanced Table | LetCode with Koushik</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of letcode.in/advancedtable: a table of universities (#advancedtable) that shows
+       5 rows a page, with a "Show N entries" drop-down, a search box, numbered page buttons and
+       Next / Previous, and headers you click to sort. Same table id, column headers, controls and
+       first rows as the live page, with a shorter list (23 rows), made with plain JavaScript. -->
+  <h1>Table</h1>
+  <div>
+    <span>Show</span>
+    <select id="entries"><option value="5">5</option><option value="10">10</option><option value="25">25</option></select>
+    <span>entries</span>
+    <span>Search:</span><input type="search" placeholder="Search table...">
+  </div>
+  <table id="advancedtable" name="table">
+    <thead><tr><th>S.NO</th><th>UNIVERSITY NAME </th><th>COUNTRY </th><th>WEBSITE </th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="pager"></div>
+  <script>
+    const names = ['University of Aberdeen', 'University of Wales, Aberystwyth', 'University of Abertay Dundee',
+      'American InterContinental University - London', 'Aga Khan University', 'Anglia Ruskin University',
+      'Aston University', 'Bath Spa University', 'University of Bath', 'University of Bedfordshire',
+      'University of Birmingham', 'Birkbeck, University of London', 'Bournemouth University',
+      'University of Bradford', 'University of Brighton', 'University of Bristol', 'Brunel University',
+      'University of Cambridge', 'Cardiff University', 'University of Chester', 'City University London',
+      'Coventry University', 'University of Derby'];
+    const rows = names.map((name, i) => ({ no: i + 1, name, country: 'United Kingdom', web: 'https://example.ac.uk/' + (i + 1) }));
+    let shown = rows, page = 0, size = 5, sortKey = null, ascending = true;
+    const tbody = document.querySelector('#advancedtable tbody');
+    const pager = document.getElementById('pager');
+    function render() {
+      const pages = Math.max(1, Math.ceil(shown.length / size));
+      page = Math.min(page, pages - 1);
+      tbody.innerHTML = '';
+      shown.slice(page * size, page * size + size).forEach(row => {
+        const tr = document.createElement('tr');
+        [row.no, row.name, row.country].forEach(value => { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); });
+        const td = document.createElement('td');
+        td.innerHTML = '<a target="_blank"></a>';
+        td.firstChild.href = row.web; td.firstChild.textContent = row.web;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+      pager.innerHTML = '';
+      const add = (text, disabled, go) => {
+        const b = document.createElement('button');
+        b.textContent = text; b.disabled = disabled; b.onclick = go; pager.appendChild(b);
+      };
+      add('Previous', page === 0, () => { page--; render(); });
+      for (let p = 0; p < pages; p++) { add(String(p + 1), false, () => { page = p; render(); }); }
+      add('Next', page >= pages - 1, () => { page++; render(); });
+    }
+    document.getElementById('entries').addEventListener('change', e => { size = Number(e.target.value); page = 0; render(); });
+    document.querySelector('input[type=search]').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      shown = rows.filter(r => (r.name + ' ' + r.country + ' ' + r.web).toLowerCase().includes(q));
+      page = 0; render();
+    });
+    document.querySelectorAll('#advancedtable th').forEach((th, i) => {
+      if (i === 0) { return; }
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', () => {
+        const key = ['no', 'name', 'country', 'web'][i];
+        ascending = sortKey === key ? !ascending : true; sortKey = key;
+        shown = [...shown].sort((a, b) => (ascending ? 1 : -1) * String(a[key]).localeCompare(String(b[key])));
+        page = 0; render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Every common web control (added Dec 2026): page objects in pages/controls, tests in tests/controls.
+  Each page object writes its steps into the Extent report, with a screenshot of each result.
+  Live practice pages by default (the-internet.herokuapp.com, Selenium's test pages, jQuery UI's
+  demos, LetCode); SITE=local or -Dsite=local for the local copies.
+  Run: ./mvnw -DskipTests test-compile exec:exec -Dsuite=suites/controls.xml
+-->
+<suite name="Every common control">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.extentreports.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test name="Every common control">
+    <classes>
+      <class name="io.github.logeshlodi.extentreports.tests.controls.FormControlsTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.controls.DialogsFramesWindowsTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.controls.MouseKeyboardScrollTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.controls.FilesTablesWaitsTest"/>
+      <class name="io.github.logeshlodi.extentreports.tests.controls.BrowserFeaturesTest"/>
+    </classes>
+  </test>
+</suite>

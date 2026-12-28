@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Tooltip - Default functionality</title>
+  <style>
+    label { display: inline-block; width: 5em; }
+    .ui-tooltip { position: absolute; padding: 8px; border: 1px solid #999; background: #fff; box-shadow: 0 0 5px #aaa; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/tooltip/default.html: hovering an element with a
+       title shows that title in a div.ui-tooltip (text in .ui-tooltip-content) instead of the
+       browser's own tooltip, and moves the title away while it shows, as the jQuery UI widget
+       does. Made with plain JavaScript. -->
+  <p><a href="#" title="That's what this widget is">Tooltips</a> can be attached to any element.</p>
+  <p><label for="age">Your age:</label><input id="age" title="We ask for your age only for statistical purposes."></p>
+  <p>Hover the field to see the tooltip.</p>
+  <script>
+    document.querySelectorAll('[title]').forEach(element => {
+      let tip = null;
+      element.addEventListener('mouseenter', () => {
+        const text = element.getAttribute('title');
+        element.removeAttribute('title');
+        tip = document.createElement('div');
+        tip.className = 'ui-tooltip ui-widget';
+        tip.setAttribute('role', 'tooltip');
+        tip.innerHTML = '<div class="ui-tooltip-content"></div>';
+        tip.firstChild.textContent = text;
+        const r = element.getBoundingClientRect();
+        tip.style.left = (r.right + window.scrollX + 10) + 'px';
+        tip.style.top = (r.top + window.scrollY) + 'px';
+        tip.dataset.title = text;
+        document.body.appendChild(tip);
+      });
+      element.addEventListener('mouseleave', () => {
+        if (tip) { element.setAttribute('title', tip.dataset.title); tip.remove(); tip = null; }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web form</title>
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/web-form.html, the form the Selenium
+       documentation's first examples use. Same names, ids and texts: a text field, a password, a
+       text area, a disabled and a read-only field, and a Submit button that opens
+       submitted-form.html ("Form submitted", #message "Received!"). -->
+  <h1 class="display-6">Web form</h1>
+  <form method="get" action="submitted-form.html">
+    <label>Text input <input type="text" class="form-control" name="my-text" id="my-text-id" myprop="myvalue"></label>
+    <label>Password <input type="password" class="form-control" name="my-password" autocomplete="off"></label>
+    <label>Textarea <textarea class="form-control" name="my-textarea" rows="3"></textarea></label>
+    <label>Disabled input <input class="form-control" type="text" name="my-disabled" placeholder="Disabled input" disabled></label>
+    <label>Readonly input <input class="form-control" type="text" name="my-readonly" value="Readonly input" readonly></label>
+    <button type="submit" class="btn btn-outline-primary mt-3">Submit</button>
+  </form>
+</body>
+</html>
