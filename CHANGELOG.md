@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Every common control (December 2026)
+
+- `pages/controls`: one page object per practice page; their parent `ControlsPage` writes each step into
+  the Extent entry and each result with a screenshot. `tests/controls` (5 classes, 33 tests, groups
+  `local` and `live`) covers form controls, drop-downs, dialogs, frames, windows, shadow DOM, mouse,
+  keyboard, scrolling, files, date picker, tables, dynamic elements, basic auth, cookies, storage,
+  screenshots, links, images and geolocation. `suites/controls.xml`, also in `suites/all.xml`.
+
 ### Run history (December 2026)
 
 - Lesson 19, `reports/history/RunHistory` and `HistoryReport`: read JUnit XML results from several runs
