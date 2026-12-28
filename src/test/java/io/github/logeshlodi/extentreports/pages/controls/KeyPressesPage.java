@@ -45,7 +45,8 @@ public class KeyPressesPage extends ControlsPage {
     public KeyPressesPage clearWithShortcut() {
         step("Select all and press Backspace");
         Keys selectAll = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-        driver.findElement(input).sendKeys(Keys.chord(selectAll, "a"), Keys.BACK_SPACE);
+        driver.findElement(input).sendKeys(Keys.chord(selectAll, "a"));
+        driver.findElement(input).sendKeys(Keys.BACK_SPACE);
         return this;
     }
 

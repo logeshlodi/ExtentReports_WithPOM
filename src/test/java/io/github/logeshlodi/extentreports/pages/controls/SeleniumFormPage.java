@@ -105,7 +105,8 @@ public class SeleniumFormPage extends ControlsPage {
     public SeleniumFormPage replaceTextAreaText(String text) {
         step("Select all in the text area and type '" + text + "'");
         Keys selectAll = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-        driver.findElement(By.id("emptyTextArea")).sendKeys(Keys.chord(selectAll, "a"), text);
+        driver.findElement(By.id("emptyTextArea")).sendKeys(Keys.chord(selectAll, "a"));
+        driver.findElement(By.id("emptyTextArea")).sendKeys(text);
         return this;
     }
 

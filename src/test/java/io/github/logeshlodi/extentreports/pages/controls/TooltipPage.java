@@ -27,9 +27,12 @@ public class TooltipPage extends ControlsPage {
     }
 
     public String hoverAgeAndReadTooltip() {
+        String title = ageTitle();
         step("Hover the age field");
         new Actions(driver).moveToElement(driver.findElement(age)).perform();
-        String text = readText(By.cssSelector(".ui-tooltip-content"));
+        // Wait for the tooltip with this text: on the way to the field the mouse can pass another
+        // element with a tooltip, which may still be fading out.
+        String text = readText(By.xpath("//div[contains(@class,'ui-tooltip-content')][normalize-space()=\"" + title + "\"]"));
         checked("Tooltip: " + text);
         return text;
     }
