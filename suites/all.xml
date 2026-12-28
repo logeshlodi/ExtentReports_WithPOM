@@ -8,6 +8,7 @@
   <test name="ExtentReports features (no browser)">
     <classes>
       <class name="io.github.logeshlodi.extentreports.reports.examples.ExtentReportsFeaturesTest"/>
+      <class name="io.github.logeshlodi.extentreports.reports.history.RunHistoryTest"/>
     </classes>
   </test>
   <!-- Restored from the old version: Extent logging from @BeforeClass/@AfterMethod, no listener -->

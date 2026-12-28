@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Run history (December 2026)
+
+- Lesson 19, `reports/history/RunHistory` and `HistoryReport`: read JUnit XML results from several runs
+  (three made-up runs in `src/test/resources/run-history/`, parsed with external entities switched off),
+  work out the pass-rate trend, flaky tests, new failures and slowest tests, and write one Extent page.
+  `RunHistoryTest` (6 tests, no browser) is in the `local` group and `suites/all.xml`.
+- `docs/report-tools.md`: ExtentReports, Allure, Ortoni Report, Multiple Cucumber HTML Reporter and
+  Reporter Engine compared. The history idea comes from those bookmarked projects; the code is new.
+
 ### Restored from the old version (December 2026)
 
 - `reports/examples/AfterMethodReportingTest`: the classic way to write an Extent report with

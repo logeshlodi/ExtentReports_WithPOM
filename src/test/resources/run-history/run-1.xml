@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A made-up JUnit XML result in the format Surefire, Gradle, Jenkins and most tools read and write. -->
+<testsuites name="nightly" timestamp="2026-12-26T02:00:00">
+  <testsuite name="LoginTests" tests="3" failures="0" skipped="0" time="5.4">
+    <testcase classname="LoginTests" name="validLogin" time="1.2"/>
+    <testcase classname="LoginTests" name="invalidPassword" time="0.9"/>
+    <testcase classname="LoginTests" name="lockedUser" time="1.1"/>
+  </testsuite>
+  <testsuite name="CheckoutTests" tests="3" failures="1" skipped="0" time="21.0">
+    <testcase classname="CheckoutTests" name="payByCard" time="8.4">
+      <failure message="Timed out waiting for the payment iframe">TimeoutException</failure>
+    </testcase>
+    <testcase classname="CheckoutTests" name="applyCoupon" time="2.1"/>
+    <testcase classname="CheckoutTests" name="emptyCart" time="0.6"/>
+  </testsuite>
+</testsuites>

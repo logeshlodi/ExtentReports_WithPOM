@@ -34,6 +34,7 @@ Every browser example runs on a **live public practice site** by default: the [O
 | 16 | Parallel execution | `-Pparallel`, `suites/parallel.xml` |
 | 17 | Selenium Grid in Docker | `docker-compose.yml` |
 | 18 | CI with GitHub Actions | `.github/workflows/ci.yml` |
+| 19 | Run history from JUnit XML: pass-rate trend, flaky tests, new failures, slowest tests, one Extent page (no browser) | `reports/history/RunHistoryTest`, [docs/report-tools.md](docs/report-tools.md) |
 
 The full path, with what to read and try at each step, is in [docs/learning-roadmap.md](docs/learning-roadmap.md). Interview questions for every topic are in [docs/interview-prep.md](docs/interview-prep.md).
 
