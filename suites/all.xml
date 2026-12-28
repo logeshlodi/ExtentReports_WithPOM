@@ -18,7 +18,15 @@
       </run>
     </groups>
     <classes>
-      <class name="io.github.logeshlodi.extentreports.reports.examples.AfterMethodReportingTest"/>
+      <!--
+        skipTest is left out here: TestNG's command line exits with code 2 when a test is skipped,
+        which would fail this run. ./mvnw verify runs it and reports it as skipped.
+      -->
+      <class name="io.github.logeshlodi.extentreports.reports.examples.AfterMethodReportingTest">
+        <methods>
+          <exclude name="skipTest"/>
+        </methods>
+      </class>
     </classes>
   </test>
   <suite-files>

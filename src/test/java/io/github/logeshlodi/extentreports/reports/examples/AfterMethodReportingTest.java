@@ -52,6 +52,7 @@ public class AfterMethodReportingTest {
 
     private ExtentReports extent;
     private ExtentTest test;
+    private boolean skipTestRan;
 
     @BeforeClass(alwaysRun = true)
     public void startReport() throws IOException {
@@ -99,8 +100,11 @@ public class AfterMethodReportingTest {
                 test.fail("Test Case Failed is " + result.getName());
                 test.fail(result.getThrowable());
             }
-            case ITestResult.SKIP -> test.skip("Test Case Skipped is " + result.getName()
-                    + ": " + result.getThrowable().getMessage());
+            case ITestResult.SKIP -> {
+                skipTestRan = true;
+                test.skip("Test Case Skipped is " + result.getName()
+                        + ": " + result.getThrowable().getMessage());
+            }
             default -> test.pass("Finished " + result.getName());
         }
     }
@@ -111,7 +115,10 @@ public class AfterMethodReportingTest {
         extent.flush();
 
         String html = Files.readString(REPORT);
-        assertThat(html).contains("Reporting from @AfterMethod, no listener", "Automation Testing",
-                "passTest", "skipTest", "Skipping - This is not ready for testing");
+        assertThat(html).contains("Reporting from @AfterMethod, no listener", "Automation Testing", "passTest");
+        // suites/all.xml leaves skipTest out (a skip makes TestNG's command line exit with code 2).
+        if (skipTestRan) {
+            assertThat(html).contains("skipTest", "Skipping - This is not ready for testing");
+        }
     }
 }
