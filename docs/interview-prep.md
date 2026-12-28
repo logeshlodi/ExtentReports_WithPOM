@@ -71,6 +71,8 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 **Advanced**
 - *How would you merge reports from parallel CI shards?* Each shard writes JSON with `JsonFormatter`; a final step calls `createDomainFromJsonArchive` for each and flushes one Spark report (example 12).
 - *How do you keep retries from cluttering the report?* `keepLastRetryOnly(true)`, or tag them as this repo does so flakiness stays visible.
+- *How do you find flaky tests?* Keep results from many runs (JUnit XML is enough) and look for tests that flip between pass and fail; a test that always passed and fails now is a new failure, a different case (lesson 19, `RunHistory`).
+- *Why read results after the run instead of reporting from the test?* The tests stay free of reporting code, any tool's output can feed the report, and a report can be rebuilt without running again.
 - *Extent vs Allure?* Extent is a library you drive from code: simple, one HTML file. Allure collects results through adapters and builds a richer report with history and trends, but needs its CLI or plugin to generate.
 
 ---

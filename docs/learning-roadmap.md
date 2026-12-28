@@ -57,7 +57,10 @@ Work through the steps in order. Each one names the files to read, the command t
 
 **19. CI/CD.** Read `.github/workflows/ci.yml`: the matrix (OS, Java, browser), the parallel, Grid and live jobs, and the report artifacts.
 
-**20. Best practices and interviews.** Read [enterprise-notes.md](enterprise-notes.md) and work through [interview-prep.md](interview-prep.md).
+**20. Run history.** Run `./mvnw test -Dtest=RunHistoryTest` and open `target/extent-reports/examples/19-run-history.html`. Read `reports/history/RunHistory` (JUnit XML in, trend, flaky tests, new failures and slowest tests out) and `HistoryReport`, then [report-tools.md](report-tools.md) for how Allure, Ortoni Report and others do the same.
+*Try:* add a `run-4.xml` where `payByCard` passes, and check whether it is still called flaky.
+
+**21. Best practices and interviews.** Read [enterprise-notes.md](enterprise-notes.md) and work through [interview-prep.md](interview-prep.md).
 
 ## Ideas for practice after the roadmap
 
