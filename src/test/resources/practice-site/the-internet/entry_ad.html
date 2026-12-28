@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+    #modal .underlay { width: 100%; height: 100%; position: absolute; top: 0; left: 0; background: rgba(0, 0, 0, .5); }
+    #modal .modal { width: 600px; height: 400px; background: #f0f1f2; z-index: 1; position: absolute; margin: auto; inset: 0; border-radius: 4px; }
+    #modal .modal-title { background: #252525; color: #fff; padding: 10px; text-align: center; }
+    #modal .modal-body { padding: 20px 35px; }
+    #modal .modal-footer { position: absolute; bottom: 20px; text-align: center; width: 100%; }
+    #modal .modal-footer p { cursor: pointer; display: inline; border-bottom: 1px solid #344a5f; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/entry_ad: a modal
+       window that is part of the page, shown half a second after the page loads, closed by
+       clicking "Close". -->
+  <div class="example">
+    <h3>Entry Ad (local practice copy)</h3>
+    <p>Displays an ad on page load.</p>
+  </div>
+  <div id="modal">
+    <div class="underlay"></div>
+    <div class="modal">
+      <div class="modal-title"><h3>This is a modal window</h3></div>
+      <div class="modal-body"><p>It's commonly used to encourage a user to take an action.</p></div>
+      <div class="modal-footer"><p>Close</p></div>
+    </div>
+  </div>
+  <script>
+    const modal = document.getElementById('modal');
+    setTimeout(() => { modal.style.display = 'block'; }, 500);
+    document.querySelector('#modal .modal-footer').addEventListener('click', () => { modal.style.display = 'none'; });
+  </script>
+</body>
+</html>

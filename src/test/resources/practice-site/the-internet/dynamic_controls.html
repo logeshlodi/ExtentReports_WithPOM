@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/dynamic_controls: Remove takes the check box away
+       after about 3 seconds ("It's gone!") and Add brings it back ("It's back!"); Enable makes the
+       text box usable after about 3 seconds ("It's enabled!"). Same forms, buttons and messages. -->
+  <div class="example">
+    <h4>Dynamic Controls</h4>
+    <h4 class="subheader">Remove/add</h4>
+    <form id="checkbox-example">
+      <div id="checkbox"><input type="checkbox" label="blah"> A checkbox</div>
+      <button autocomplete="off" type="button" onclick="swap('checkbox')">Remove</button>
+    </form>
+    <hr>
+    <h4 class="subheader">Enable/disable</h4>
+    <form id="input-example">
+      <input type="text" disabled="" style="width: 30%;">
+      <button autocomplete="off" type="button" onclick="swap('input')">Enable</button>
+    </form>
+  </div>
+  <script>
+    function swap(target) {
+      const form = document.getElementById(target + '-example');
+      const button = form.querySelector('button');
+      const old = document.getElementById('message');
+      if (old) { old.remove(); }
+      button.disabled = true;
+      const loading = document.createElement('div');
+      loading.id = 'loading';
+      loading.textContent = 'Wait for it...';
+      button.after(loading);
+      setTimeout(() => {
+        loading.remove();
+        const message = document.createElement('p');
+        message.id = 'message';
+        if (target === 'checkbox') {
+          if (button.textContent === 'Remove') {
+            document.getElementById('checkbox').remove();
+            button.textContent = 'Add';
+            message.textContent = "It's gone!";
+          } else {
+            const box = document.createElement('div');
+            box.innerHTML = "<input type='checkbox' id='checkbox'> A checkbox";
+            button.after(box);
+            button.textContent = 'Remove';
+            message.textContent = "It's back!";
+          }
+        } else {
+          const input = form.querySelector('input');
+          input.disabled = !input.disabled;
+          button.textContent = input.disabled ? 'Enable' : 'Disable';
+          message.textContent = input.disabled ? "It's disabled!" : "It's enabled!";
+        }
+        button.after(message);
+        button.disabled = false;
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

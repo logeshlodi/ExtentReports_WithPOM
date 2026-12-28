@@ -128,6 +128,7 @@ All commands run from the `learn-extent-reports` folder. On Windows use `mvnw.cm
 | Only the browser examples, on the live sites | `./mvnw test -Plive` |
 | A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=suites/fluent-login.xml` (offline: `SITE=local ./mvnw ...`) |
 | On a Selenium Grid | `docker compose up -d` then `./mvnw test -Dgrid.url=http://localhost:4444` |
+| Every common control (page objects in `pages/controls`) | `./mvnw test -Dtest='io.github.logeshlodi.extentreports.tests.controls.*'` or `./mvnw test-compile exec:exec -Dsuite=suites/controls.xml` |
 
 In an IDE, right-click any test class or `suites/*.xml` file and run it with the TestNG plugin.
 
@@ -171,6 +172,25 @@ The original examples used phptravels.net, the nopCommerce admin demo and the Or
 | `AdvancedPageFactoryTest` | phptravels account menu and profile | OrangeHRM side menu (`MainMenuComponent`) and Contact Details | `hrm/dashboard`, `hrm/pim` |
 | `SauceDemoLoginTest` (fluent, data-driven) | nopCommerce admin demo, then a local copy | [Sauce Demo](https://www.saucedemo.com/) login, standard_user / secret_sauce | `saucedemo/` |
 | `SauceDemoLoginTest.consoleErrorWhenPageScriptFails` | nopCommerce console message | [the-internet's JavaScript error page](https://the-internet.herokuapp.com/javascript_error) | `the-internet/javascript_error.html` |
+
+### Every common control (added December 2026)
+
+`tests/controls` has a test for every common web control, written with page objects in
+`pages/controls`. Their parent, `ControlsPage`, writes each step into the test's Extent entry and adds
+a screenshot of the page to each result, so the report shows what happened step by step (the listener
+still adds a screenshot to every failure). Each page object opens a live practice page from
+`config.properties` (keys `controls.*.url`) or its local copy:
+
+| Test class | Controls | Page objects | Live pages |
+|------------|----------|--------------|------------|
+| `FormControlsTest` | text field, password, text area, disabled and read-only fields, submit; `<select>` and multi-select; custom drop-down; check boxes, radio buttons; select-all shortcut; slider; tooltip | `WebFormPage`, `SeleniumFormPage`, `SelectMenuPage`, `HorizontalSliderPage`, `TooltipPage` | Selenium's [web form](https://www.selenium.dev/selenium/web/web-form.html) and [form page](https://www.selenium.dev/selenium/web/formPage.html), jQuery UI's [selectmenu](https://jqueryui.com/resources/demos/selectmenu/default.html) and [tooltip](https://jqueryui.com/resources/demos/tooltip/default.html) demos, the-internet `/horizontal_slider` |
+| `DialogsFramesWindowsTest` | alert, confirm, prompt; modal window; nested frames; a form in an iframe; windows and tabs; shadow DOM | `JavaScriptAlertsPage`, `EntryAdPage`, `FramesPage`, `MultipleWindowsPage`, `ShadowRootPage` | the-internet `/javascript_alerts`, `/entry_ad`, `/nested_frames`, `/windows`; Selenium's [iframes](https://www.selenium.dev/selenium/web/iframes.html) and [shadow root](https://www.selenium.dev/selenium/web/shadowRootPage.html) pages |
+| `MouseKeyboardScrollTest` | double click, right click, hover, drag and drop; hover menu; the site's context menu; keys, Shift, shortcuts; mouse wheel and infinite scroll | `MouseInteractionPage`, `HoversPage`, `ContextMenuPage`, `KeyPressesPage`, `InfiniteScrollPage` | Selenium's [mouse interaction page](https://www.selenium.dev/selenium/web/mouse_interaction.html), the-internet `/hovers`, `/context_menu`, `/key_presses`, `/infinite_scroll` |
+| `FilesTablesWaitsTest` | file upload and download (file checked); date picker; static table; paginated table (every page, page size, search, sort); elements that disappear, come back, become enabled | `FilesPage`, `DatePickerPage`, `TablesPage`, `DynamicControlsPage` | Selenium's [upload](https://www.selenium.dev/selenium/web/upload.html) and [downloads](https://www.selenium.dev/selenium/web/downloads/download.html) pages, jQuery UI's [date picker](https://jqueryui.com/resources/demos/datepicker/default.html), the-internet `/tables`, `/dynamic_controls`, [LetCode's advanced table](https://letcode.in/advancedtable) |
+| `BrowserFeaturesTest` | basic authentication (demo login admin / admin, printed by the site); cookies; local and session storage; window, element and Base64 screenshots; links and broken links; broken images; geolocation | `BasicAuthPage`, `BrowserFeaturesPage`, `LinksAndImagesPage`, `GeolocationPage` | the-internet `/basic_auth`, home page, `/status_codes`, `/broken_images`, `/geolocation` |
+
+The local copies are in `src/test/resources/practice-site/the-internet`, `seleniumdev`, `jqueryui` and
+`letcode`. The upload only chooses files; nothing is sent to the site.
 
 `practice.PracticeSiteServer.page(...)` picks the live URL from `config.properties`, or, with `site=local`, the local copy that `PracticeSiteServer` serves from `src/test/resources/practice-site` on `127.0.0.1` inside the test JVM. The local copies keep the live pages' structure, locators and messages, and add the same kind of delays (a loader, a sliding menu), so the tests have to wait properly either way. The OrangeHRM demo is shared and resets itself; `UpdateProfileTest` saves plain practice values there.
 

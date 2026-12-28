@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shadow Root Page</title>
+  <style>custom-checkbox-element { display: block; width: 20px; height: 20px; }</style>
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/shadowRootPage.html:
+       an input with no shadow root, and a custom element whose open shadow root holds a check
+       box. Same markup and script as the live page. -->
+  <div><input id="noShadowRoot"></div>
+  <div><custom-checkbox-element></custom-checkbox-element></div>
+  <script>
+    customElements.define('custom-checkbox-element',
+      class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({mode: 'open'}).innerHTML = '<div><input type="checkbox"/></div>';
+        }
+      }
+    );
+  </script>
+</body>
+</html>

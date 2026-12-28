@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Selectmenu - Default functionality</title>
+  <style>
+    label { display: block; margin: 30px 0 0 0; }
+    .ui-selectmenu-button { display: inline-block; width: 14em; padding: .3em .6em; border: 1px solid #c5c5c5; cursor: pointer; }
+    .ui-selectmenu-menu { display: none; position: absolute; }
+    .ui-selectmenu-open { display: block; }
+    .ui-menu { list-style: none; margin: 0; padding: 0; width: 14em; border: 1px solid #c5c5c5; background: #fff; }
+    .ui-menu-item-wrapper { padding: 3px 1em; cursor: pointer; }
+    .ui-menu-item-wrapper:hover { background: #007fff; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/selectmenu/default.html: a custom drop-down drawn
+       over a hidden <select>. The button #speed-button shows the choice in .ui-selectmenu-text;
+       clicking it opens the list #speed-menu, whose options are div.ui-menu-item-wrapper inside
+       li.ui-menu-item. Same ids, classes and options as the jQuery UI widget, made with plain
+       JavaScript. Select can't drive it (the real <select> is hidden), so the examples click. -->
+  <div class="demo">
+    <form action="#">
+      <fieldset>
+        <label for="speed-button">Select a speed</label>
+        <select name="speed" id="speed" style="display: none;">
+          <option>Slower</option>
+          <option>Slow</option>
+          <option selected="selected">Medium</option>
+          <option>Fast</option>
+          <option>Faster</option>
+        </select>
+        <label for="salutation-button">Select a title</label>
+        <select name="salutation" id="salutation" style="display: none;">
+          <option disabled="" selected="">Please pick one</option>
+          <option>Mr.</option>
+          <option>Mrs.</option>
+          <option>Dr.</option>
+          <option>Prof.</option>
+          <option>Other</option>
+        </select>
+      </fieldset>
+    </form>
+  </div>
+  <script>
+    document.querySelectorAll('select').forEach(select => {
+      const button = document.createElement('span');
+      button.id = select.id + '-button';
+      button.tabIndex = 0;
+      button.setAttribute('role', 'combobox');
+      button.className = 'ui-selectmenu-button ui-selectmenu-button-closed';
+      button.innerHTML = '<span class="ui-selectmenu-text"></span>';
+      button.firstChild.textContent = select.options[select.selectedIndex].text;
+      select.after(button);
+      const menu = document.createElement('div');
+      menu.className = 'ui-selectmenu-menu ui-front';
+      const list = document.createElement('ul');
+      list.id = select.id + '-menu';
+      list.className = 'ui-menu';
+      list.setAttribute('role', 'listbox');
+      Array.from(select.options).forEach((option, index) => {
+        const item = document.createElement('li');
+        item.className = 'ui-menu-item';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ui-menu-item-wrapper';
+        wrapper.setAttribute('role', 'option');
+        wrapper.textContent = option.text;
+        if (option.disabled) { item.classList.add('ui-state-disabled'); }
+        wrapper.addEventListener('click', () => {
+          if (option.disabled) { return; }
+          select.selectedIndex = index;
+          button.firstChild.textContent = option.text;
+          menu.classList.remove('ui-selectmenu-open');
+        });
+        item.appendChild(wrapper);
+        list.appendChild(item);
+      });
+      menu.appendChild(list);
+      document.body.appendChild(menu);
+      button.addEventListener('click', () => {
+        const r = button.getBoundingClientRect();
+        menu.style.left = (r.left + window.scrollX) + 'px';
+        menu.style.top = (r.bottom + window.scrollY) + 'px';
+        menu.classList.toggle('ui-selectmenu-open');
+      });
+    });
+  </script>
+</body>
+</html>

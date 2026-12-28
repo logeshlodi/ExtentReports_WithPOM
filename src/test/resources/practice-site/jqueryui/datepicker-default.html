@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to handle calendar in Selenium</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/datepicker/default.html: clicking the field shows a
+       table.ui-datepicker-calendar of day links. Plain JavaScript, not jQuery UI. -->
+  <h1>Datepicker (local practice copy)</h1>
+  <p>Date: <input type="text" id="datepicker" autocomplete="off"></p>
+  <div id="ui-datepicker-div" class="box" hidden></div>
+  <script>
+    const field = document.getElementById("datepicker");
+    const picker = document.getElementById("ui-datepicker-div");
+    field.addEventListener("click", () => {
+      const today = new Date();
+      const year = today.getFullYear(), month = today.getMonth();
+      const days = new Date(year, month + 1, 0).getDate();
+      const first = new Date(year, month, 1).getDay();
+      let html = "<table class=\"ui-datepicker-calendar\"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody><tr>";
+      for (let i = 0; i < first; i++) { html += "<td></td>"; }
+      for (let day = 1; day <= days; day++) {
+        html += "<td><a href=\"#\" data-day=\"" + day + "\">" + day + "</a></td>";
+        if ((first + day) % 7 === 0) { html += "</tr><tr>"; }
+      }
+      picker.innerHTML = html + "</tr></tbody></table>";
+      picker.hidden = false;
+      picker.querySelectorAll("a").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        const pad = n => String(n).padStart(2, "0");
+        field.value = pad(month + 1) + "/" + pad(link.dataset.day) + "/" + year;
+        picker.hidden = true;
+      }));
+    });
+  </script>
+</body>
+</html>

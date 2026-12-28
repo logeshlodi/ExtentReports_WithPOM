@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/key_presses: #result names the last key pressed
+       in the input, in capitals: "You entered: ENTER", "You entered: SHIFT", "You entered: A". -->
+  <div class="example">
+    <h3>Key Presses</h3>
+    <p>Key presses are often used to interact with a website (e.g., tab order, enter, escape, etc.).</p>
+    <form><input type="text" id="target" onkeydown="if (event.key === 'Enter') { event.preventDefault(); }"></form>
+    <p id="result"></p>
+  </div>
+  <script>
+    const names = { ' ': 'SPACE', 'ArrowLeft': 'LEFT', 'ArrowRight': 'RIGHT', 'ArrowUp': 'UP', 'ArrowDown': 'DOWN',
+      'Escape': 'ESCAPE', 'Backspace': 'BACK_SPACE', 'Control': 'CONTROL', 'Meta': 'META' };
+    document.getElementById('target').addEventListener('keyup', e => {
+      const name = names[e.key] || e.key.toUpperCase();
+      document.getElementById('result').textContent = 'You entered: ' + name;
+    });
+  </script>
+</body>
+</html>
