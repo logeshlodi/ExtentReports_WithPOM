@@ -54,8 +54,8 @@ public class MouseKeyboardScrollTest extends BaseTest {
     @Test(groups = {"local", "live"}, description = "Mouse wheel, and an infinite scroll that loads more")
     public void infiniteScroll() {
         InfiniteScrollPage page = new InfiniteScrollPage(getDriver()).open();
-        assertThat(page.scrollWithTheWheel(300)).isPositive();
         int before = page.blockCount();
         assertThat(page.scrollUntilMoreLoad(2)).isGreaterThanOrEqualTo(before + 2);
+        assertThat(page.scrollWithTheWheel(300)).isPositive();
     }
 }

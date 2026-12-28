@@ -27,11 +27,12 @@ public class InfiniteScrollPage extends ControlsPage {
         return driver.findElements(blocks).size();
     }
 
-    /** Turns the mouse wheel; returns how far the page scrolled. */
+    /** Goes back to the top and turns the mouse wheel; returns how far the page scrolled. The page must be taller than the window. */
     public long scrollWithTheWheel(int pixels) {
-        step("Turn the mouse wheel " + pixels + " px");
-        new Actions(driver).scrollByAmount(0, pixels).perform();
+        step("Back to the top, then turn the mouse wheel " + pixels + " px");
         JavascriptExecutor javascript = (JavascriptExecutor) driver;
+        javascript.executeScript("window.scrollTo(0, 0)");
+        new Actions(driver).scrollByAmount(0, pixels).perform();
         wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
         return ((Number) javascript.executeScript("return window.scrollY")).longValue();
     }
