@@ -39,3 +39,16 @@ The laptop pom brought back WebDriverManager. Both ways work; this repo uses the
 
 Interview angle: be ready to say why Selenium Manager made WebDriverManager optional, and when
 you would still pick WebDriverManager.
+
+## Restored from the old version (December 28, 2026)
+
+A second check compared the last version before the modernization, the `laptop-files` branch and
+the old `feature-9` branch (2022) with `main`, scenario by scenario.
+
+| Old item | Now |
+|----------|-----|
+| `feature-9`: `softwareTestingMaterial/ExtentReportsClass` (Extent 2 API, pass/fail/skip logged from `@AfterMethod`, `extent-config.xml`) | Restored as `reports/examples/AfterMethodReportingTest`, written for ExtentReports 5; `spark-config.xml` replaces `extent-config.xml` |
+| `testng_Main.xml`, `feature-9` `testngPageObject.xml` | `suites/page-factory.xml` |
+| `testng_Test.xml` (listeners + `LoginTest`) | `suites/fluent-login.xml` (`TestListener` now comes from `@Listeners` on `BaseTest`) |
+| `feature-9` `testng.xml` (listed the page classes, which have no tests) and the n11.com `LoginTests` | Not restored: nothing to run; the same login scenarios are in `tests/SauceDemoLoginTest` |
+| `src/test/resource/extent.properties` (`extent.reporter.spark.*`) | Not restored: it configures the extentreports-testng-adapter, which was never a dependency, so the file was never read |

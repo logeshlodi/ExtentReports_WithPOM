@@ -10,6 +10,17 @@
       <class name="io.github.logeshlodi.extentreports.reports.examples.ExtentReportsFeaturesTest"/>
     </classes>
   </test>
+  <!-- Restored from the old version: Extent logging from @BeforeClass/@AfterMethod, no listener -->
+  <test name="ExtentReports from @AfterMethod (no listener)">
+    <groups>
+      <run>
+        <include name="local"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.extentreports.reports.examples.AfterMethodReportingTest"/>
+    </classes>
+  </test>
   <suite-files>
     <suite-file path="page-factory.xml"/>
     <suite-file path="fluent-login.xml"/>

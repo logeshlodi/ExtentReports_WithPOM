@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Restored from the old version (December 2026)
+
+- `reports/examples/AfterMethodReportingTest`: the classic way to write an Extent report with
+  no listener (report and system info in `@BeforeClass`, PASS/FAIL/SKIP from `ITestResult` in
+  `@AfterMethod`, `flush()` in `@AfterClass`, a `SkipException` test). It comes from the 2022
+  `feature-9` branch, which did this with the ExtentReports 2 API; it is rewritten for
+  ExtentReports 5 and runs in `./mvnw verify` and in `suites/all.xml`. Its deliberately failing
+  test is in the `learning-failures` group, so the normal run leaves it out.
+
 ### Changed: shared naming convention (December 2026)
 
 Folders, classes, methods and variables now follow the naming convention shared by all the

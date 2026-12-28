@@ -25,6 +25,7 @@ Every browser example runs on a **live public practice site** by default: the [O
 | 8 | Data-driven tests with `@DataProvider` | `tests/SauceDemoLoginTest.invalidLoginDataDriven` |
 | 9 | ExtentReports 5, feature by feature (no browser) | `reports/examples/ExtentReportsFeaturesTest` |
 | 10 | Reporting from a TestNG listener, screenshots on failure | `listeners/TestListener`, `reports/*` |
+| 10b | The classic way: reporting from `@BeforeClass`/`@AfterMethod`, no listener; `SkipException` (restored from the old version) | `reports/examples/AfterMethodReportingTest` |
 | 11 | Retrying failed tests | `listeners/RetryAnalyzer`, `listeners/AnnotationTransformer` |
 | 12 | Configuration from properties, `-D` flags and env vars | `config/Config`, `config.properties` |
 | 13 | Thread-safe drivers, headless, cross-browser | `driver/DriverFactory` |
@@ -121,6 +122,7 @@ All commands run from the `learn-extent-reports` folder. On Windows use `mvnw.cm
 | One class | `./mvnw test -Dtest=SauceDemoLoginTest` |
 | One method | `./mvnw test -Dtest=SauceDemoLoginTest#invalidLoginWithEmptyUsername` |
 | Only the ExtentReports feature examples (no browser) | `./mvnw test -Dtest=ExtentReportsFeaturesTest` |
+| The `@AfterMethod` reporting example, with its deliberate failure | `./mvnw test -Dtest=AfterMethodReportingTest -Dgroups=learning-failures` |
 | In parallel | `./mvnw test -Pparallel` |
 | Only the browser examples, on the live sites | `./mvnw test -Plive` |
 | A TestNG suite file | `./mvnw test-compile exec:exec -Dsuite=suites/fluent-login.xml` (offline: `SITE=local ./mvnw ...`) |
