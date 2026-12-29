@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+
+- `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
+  design choices, one problem solved, follow-up questions, what I would improve); the README's Documentation
+  list links it.
+
 ### Every common control (December 2026)
 
 - `pages/controls`: one page object per practice page; their parent `ControlsPage` writes each step into

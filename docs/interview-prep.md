@@ -4,6 +4,43 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 
 ---
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my Selenium and ExtentReports learning project, built around the Page Object Model. It started in 2021 as a practice repo, and I modernized it in December 2026 while keeping the same learning path. It runs on Java 21 or newer (CI on 21 and 25), Selenium 4.55.0, TestNG 7.13.0 on Surefire 3.7.0 through the JUnit Platform, ExtentReports 5.1.2, AssertJ 3.27.7 and Log4j 2.26.1, with the Maven wrapper. The code sits under `src/test/java/io/github/logeshlodi/extentreports`, split by role: `pages`, `components`, `tests`, `listeners`, `reports`, `driver` and `config`. Every browser example runs on a live practice site (OrangeHRM demo, Sauce Demo, the-internet) by default, and offline with `-Dsite=local` against local copies served inside the test JVM. GitHub Actions runs an OS, Java and browser matrix on the local copies, a parallel job, a Selenium Grid job in Docker, and a separate live-sites job. It shows that I build reports a team can trust: every result, retry and failure screenshot ends up in one HTML file."
+
+**Design choices and why**
+
+- **`listeners/TestListener` writes the report**, not the tests. Each TestNG event becomes an Extent entry, with a screenshot on failure. Tests stay clean; the cost is that report logic is hidden from a reader of one test. `reports/examples/AfterMethodReportingTest` shows the classic no-listener way next to it.
+- **`ThreadLocal` in `driver/DriverFactory` and `reports/ExtentTestManager`.** Each thread gets its own browser and its own report entry, so `-Pparallel` is safe. The old version used a plain map keyed by `Thread.getId()`.
+- **One `ExtentReports` in `reports/ExtentManager`**, created once in a holder class. The old version attached a new reporter on every call.
+- **`listeners/RetryAnalyzer` capped by `retry.max`** (default 1), and the failed attempt is tagged `retried`. A retry can hide a flaky test, so the report makes it visible.
+- **`config/Config`**: a `-D` flag beats an environment variable, which beats `config.properties`. CI can override any key without editing a file.
+
+**One problem I solved**
+
+- **Situation:** a live CI run failed on the OrangeHRM demo with "Mobile: Should not exceed 25 characters".
+- **Task:** decide whether the site or my test was wrong.
+- **Action:** I found that `clear()` empties the input without telling Vue, so the new number was typed after the old one. `pages/UpdateProfilePage` now deletes with `Keys.END` and back-space key presses, and `UpdateProfileTest` puts the form's validation errors in the report when a save fails.
+- **Result:** the validation report records the next live run: 14 test runs, 14 passed, 0 failed, 0 skipped.
+
+**Follow-up questions to expect**
+
+- *How do you run it without the internet?* `./mvnw test -Dsite=local`; `practice/PracticeSiteServer` serves copies with the same locators and delays. [README]
+- *Why `By` fields in one page and PageFactory in another?* To compare them: `SauceDemoLoginPage` uses explicit `By` fields, `OrangeHrmLoginPage` uses `@FindBy`. [`pages/`]
+- *How do you run on a Grid?* `docker compose up -d`, then `./mvnw test -Dgrid.url=http://localhost:4444`. [`docker-compose.yml`, `DriverFactory`]
+- *How do you spot flaky tests across runs?* Lesson 19 reads JUnit XML from several runs and reports the pass-rate trend, flaky tests and new failures. [`reports/history/RunHistoryTest`]
+- *Why AssertJ instead of TestNG's `Assert`?* TestNG 7.13 deprecates its own `Assert`, and AssertJ adds soft assertions. [`tests/SauceDemoLoginTest`]
+
+**If they ask what you would improve**
+
+- WebDriver BiDi console and network listeners, as a cross-browser replacement for `JsErrorLogUtils`.
+- Allure as a second report next to Extent, and merged shard reports from CI.
+- Visual comparison, accessibility scans and a GitHub Pages copy of the latest report.
+
+---
+
 ## 1. Page Object Model and PageFactory
 
 **Beginner**
