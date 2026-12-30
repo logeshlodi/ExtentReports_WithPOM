@@ -221,6 +221,7 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 
 - [Learning roadmap](docs/learning-roadmap.md)
 - [Interview preparation](docs/interview-prep.md)
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview)
 - [Enterprise notes](docs/enterprise-notes.md)
 - [Execution guide (IDE, CI, Docker)](docs/execution-guide.md)
 - [Validation report](docs/validation-report.md)
