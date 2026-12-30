@@ -7,6 +7,7 @@
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
   design choices, one problem solved, follow-up questions, what I would improve); the README's Documentation
   list links it.
+- Removed six leftover `javac.20261227_*.args` files from the repository root and ignored `javac.*.args`.
 
 ### Every common control (December 2026)
 
