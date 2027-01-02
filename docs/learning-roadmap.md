@@ -1,6 +1,15 @@
 # Learning roadmap
 
+New here? The [beginner kit](learning/start-here.md) explains these steps in plain English, in four
+chapters with a [cricket worked example](learning/worked-example-cricket.md), and gives a
+[learning order](learning/README.md).
+
 Work through the steps in order. Each one names the files to read, the command to run and a small exercise. Every command runs from the repository root.
+
+## Stage 0: the worked example
+
+**0. A cricket test run and its report.** Run `./mvnw test -Dtest='io.github.logeshlodi.extentreports.reports.cricket.**'` and open `target/extent-reports/examples/00-cricket-test-run.html`. Read `reports/cricket/CricketTestRun` and [the worked example](learning/worked-example-cricket.md): passes, a failure with its reason and steps, a skip, categories, authors and devices. No browser needed.
+*Try:* the three "break it on purpose" changes at the end of the worked example.
 
 ## Stage 1: setup
 

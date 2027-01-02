@@ -9,6 +9,10 @@
     <classes>
       <class name="io.github.logeshlodi.extentreports.reports.examples.ExtentReportsFeaturesTest"/>
       <class name="io.github.logeshlodi.extentreports.reports.history.RunHistoryTest"/>
+      <!-- The beginner worked example: a cricket test run and its report -->
+      <class name="io.github.logeshlodi.extentreports.reports.cricket.StrikeRateTest"/>
+      <class name="io.github.logeshlodi.extentreports.reports.cricket.InningsTest"/>
+      <class name="io.github.logeshlodi.extentreports.reports.cricket.CricketTestRunTest"/>
     </classes>
   </test>
   <!-- Restored from the old version: Extent logging from @BeforeClass/@AfterMethod, no listener -->
