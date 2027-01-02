@@ -41,6 +41,23 @@ Questions grouped by topic, from beginner to advanced, with short answers. The a
 
 ---
 
+## 0. The worked example: a cricket test run and its report
+
+- **B: Walk me through one report you built.** "A small cricket test run: it checks a scorer's batting
+  card and an over, and writes each check as one Extent entry with a category (smoke, batting or bowling),
+  an author and a device. The over is one node per ball. One strike rate on the card is wrong, so that
+  entry fails with a reason anyone can read: 'Scorer wrote 84.0, but 31 x 100 / 37 = 83.8'."
+  (`reports/cricket/CricketTestRun`)
+- **B: Why is the strike rate tested without a report?** It is a rule, not something only a report can
+  show. A plain TestNG test with a `@DataProvider` over a CSV file checks it in milliseconds. (`StrikeRateTest`)
+- **I: The report must show a failure, but the build must stay green. How?** The TestNG test checks that
+  the report caught the mistake: `getStats()` shows 8 passed, 1 failed, 1 skipped, and the failed entry's
+  logs hold the steps and the reason. If the mistake were missed, that test would fail. (`CricketTestRunTest`)
+- **I: How do you test a report?** Read it back: `extent.getReport().getTestList()` gives every entry with
+  its name, status, logs, children and tags, and the HTML file can be checked for the text a reader must see.
+
+---
+
 ## 1. Page Object Model and PageFactory
 
 **Beginner**

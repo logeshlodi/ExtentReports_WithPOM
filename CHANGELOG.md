@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### Beginner kit (January 2027)
+
+- The same layout as in the other learning repositories:
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 4 in plain English with a cricket comparison for
+    every idea (one per stage of the roadmap), a [chapter template](docs/learning/chapter-template.md) and a
+    [glossary](docs/learning/glossary.md);
+  - a worked example, a cricket test run and its Extent report: `reports/cricket` (`StrikeRate`, `Innings`,
+    `ScorerCard`, `CricketTestRun` and 13 test methods, 17 runs, no browser) with the test data
+    `src/test/resources/cricket/batting-card.csv` and `scorer-card.csv`. The report shows passes, one failure
+    with its reason and steps (a wrong strike rate on the scorer's card), a skip, categories, authors and
+    devices; the TestNG tests check that the report caught the mistake, so the build stays green. In
+    `suites/all.xml`. Teams and players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, and an
+    [enhancement plan](docs/enhancement-plan.md); links from the README, the roadmap (new stage 0) and a new
+    section 0 in the interview prep.
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml` (CodeQL
+  for Java and the workflows, gitleaks on each change's commits, dependency review), and a test summary on the
+  run's page in every test job (`.github/scripts/test-summary.py`, which also replaces the live job's own totals step).
+
 ### Interview notes (December 29, 2026)
 
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,

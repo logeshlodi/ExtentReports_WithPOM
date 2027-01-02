@@ -11,10 +11,27 @@ A learning project for UI test automation with **Selenium WebDriver**, **TestNG*
 
 Every browser example runs on a **live public practice site** by default: the [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/), [Sauce Demo](https://www.saucedemo.com/) and [the-internet](https://the-internet.herokuapp.com/). Each one also runs **offline** with `-Dsite=local`: the tests then start a tiny web server with local copies of those pages, same locators, so no website has to be up.
 
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first Extent report, explained slowly | [Worked example: a cricket test run and its report](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 4](docs/learning/04-scale-and-delivery.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## What you will learn
 
 | # | Topic | Where |
 |---|-------|-------|
+| 0 | The worked example: a cricket test run whose report shows passes, a failure with its reason and steps, a skip, categories, authors and devices (no browser) | `reports/cricket/CricketTestRunTest`, [worked example](docs/learning/worked-example-cricket.md) |
 | 1 | PageFactory with no annotations (fields found by id or name) | `pagefactory/LoginWithoutFindByTest` |
 | 2 | PageFactory with `@FindBy` and `How` | `pages/OrangeHrmLoginPage`, `tests/OrangeHrmLoginTest` |
 | 3 | Two page objects in one flow, explicit waits | `pages/UpdateProfilePage`, `tests/UpdateProfileTest` |
@@ -73,7 +90,7 @@ learn-extent-reports/            repository root, the Maven project
     │   ├── components/           reusable UI components
     │   ├── tests/                BaseTest and every browser test
     │   ├── listeners/            TestListener, RetryAnalyzer, AnnotationTransformer
-    │   ├── reports/              ExtentManager, ExtentTestManager, examples/
+    │   ├── reports/              ExtentManager, ExtentTestManager, examples/, history/, cricket/
     │   └── logs/                 LogUtils, JsErrorLogUtils
     └── resources/
         ├── config.properties
@@ -123,6 +140,7 @@ All commands run from the `learn-extent-reports` folder. On Windows use `mvnw.cm
 | One class | `./mvnw test -Dtest=SauceDemoLoginTest` |
 | One method | `./mvnw test -Dtest=SauceDemoLoginTest#invalidLoginWithEmptyUsername` |
 | Only the ExtentReports feature examples (no browser) | `./mvnw test -Dtest=ExtentReportsFeaturesTest` |
+| The cricket worked example (no browser) | `./mvnw test -Dtest='io.github.logeshlodi.extentreports.reports.cricket.**'` |
 | The `@AfterMethod` reporting example, with its deliberate failure | `./mvnw test -Dtest=AfterMethodReportingTest -Dgroups=learning-failures` |
 | In parallel | `./mvnw test -Pparallel` |
 | Only the browser examples, on the live sites | `./mvnw test -Plive` |
@@ -138,6 +156,7 @@ In an IDE, right-click any test class or `suites/*.xml` file and run it with the
 |--------|-------|
 | Extent report for the run | `target/extent-reports/extent-report.html` |
 | ExtentReports feature examples | `target/extent-reports/examples/*.html` |
+| The cricket worked example | `target/extent-reports/examples/00-cricket-test-run.html` |
 | Log file | `target/logs/test-automation.log` |
 | Surefire results | `target/surefire-reports/` |
 
@@ -219,6 +238,8 @@ More in [docs/execution-guide.md](docs/execution-guide.md).
 
 ## Documentation
 
+- [Start here](docs/learning/start-here.md) and the [learning order](docs/learning/README.md) (beginner kit)
+- [Cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) and [enhancement plan](docs/enhancement-plan.md)
 - [Learning roadmap](docs/learning-roadmap.md)
 - [Interview preparation](docs/interview-prep.md)
 - [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview)
